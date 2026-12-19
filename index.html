@@ -1,111 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A1F44">
-<meta name="description" content="TiketiTena — SGR Ticket Marketplace Tanzania">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>TiketiTena — SGR Ticket Marketplace</title>
+<meta name="description" content="SokoPapo - Soko la bidhaa Tanzania">
+<title>SokoPapo | Soko la Bidhaa</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{--navy:#0A1F44;--orange:#FF6B00;--bg:#f3f5f8}
+:root{
+  --navy:#0A1F44;
+  --orange:#FF6B00;
+  --light:#f4f6fa;
+  --white:#fff;
+  --text:#202938;
+  --muted:#687386;
+  --border:#e1e6ee;
+  --green:#16834a;
+  --red:#c0392b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#202633;font:15px system-ui,Arial}
-header{background:var(--navy);color:white;text-align:center;padding:22px}
-.brand{font-size:32px;font-weight:900}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 8px #0002;
+}
+.top{
+  max-width:1000px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.brand{font-size:23px;font-weight:bold}
 .brand span{color:var(--orange)}
-nav{display:flex;position:sticky;top:0;background:white;z-index:5;box-shadow:0 2px 6px #0001;overflow:visible}
-nav button{flex:1;min-width:90px;border:0;background:white;padding:14px 5px;font-weight:700}
-nav button.active{color:var(--orange);border-bottom:3px solid var(--orange)}
-main{max-width:850px;margin:auto;padding:12px}
-.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000d}
-h2,h3{color:var(--navy);margin-top:0}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #d6dbe3;border-radius:9px;font:inherit;background:white}
-button.action{width:100%;padding:12px;border:0;border-radius:9px;background:var(--orange);color:white;font-weight:800;margin-top:8px}
-button.secondary{background:var(--navy)}
-button.small{width:auto;padding:8px 12px;margin:4px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{
+  background:transparent;
+  color:white;
+  border:1px solid #ffffff55;
+  padding:9px 11px;
+  border-radius:7px;
+  font-weight:bold;
+}
+nav button.active{background:var(--orange);border-color:var(--orange)}
+main{max-width:1000px;margin:20px auto;padding:0 13px 40px}
+.hero{
+  background:linear-gradient(120deg,var(--navy),#173b70);
+  color:white;
+  padding:25px 20px;
+  border-radius:13px;
+  margin-bottom:18px;
+}
+.hero h1{margin:0 0 9px;font-size:26px}
+.hero p{line-height:1.5;margin:0;color:#e5eaf2}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:16px;
+  margin-bottom:15px;
+  box-shadow:0 2px 7px #00000008;
+}
+h2{font-size:20px;margin:0 0 14px;color:var(--navy)}
+h3{font-size:17px;margin:0 0 8px}
+p{line-height:1.5}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd3df;
+  border-radius:7px;
+  font-size:15px;
+  background:white;
+}
+textarea{min-height:90px;resize:vertical}
+button,.btn{
+  cursor:pointer;
+  border:0;
+  border-radius:7px;
+  padding:11px 15px;
+  font-size:14px;
+  font-weight:bold;
+}
+.primary{background:var(--orange);color:white}
+.secondary{background:var(--navy);color:white}
+.lightbtn{background:#edf1f7;color:var(--navy)}
+.danger{background:#fdecea;color:var(--red)}
 button:disabled{opacity:.5;cursor:not-allowed}
-.spinner{display:inline-block;width:15px;height:15px;border:2px solid #ffffff80;border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.row{display:flex;gap:8px}
-.row>*{flex:1;min-width:0}
-.muted{color:#667085;font-size:13px}
-.notice{background:#fff4e8;padding:12px;border-left:4px solid var(--orange);border-radius:8px;font-size:13px;margin-bottom:12px}
-.ticket{border:1px solid #e6e9ef;border-radius:10px;padding:13px;margin:10px 0}
-.price{color:var(--orange);font-weight:900;font-size:19px}
-.status{display:inline-block;font-size:12px;background:#eef2ff;padding:5px 9px;border-radius:6px;font-weight:800}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .hidden{display:none!important}
-.msg{font-size:13px;white-space:pre-wrap}
-footer{text-align:center;color:#778;font-size:12px;padding:25px}
-
-/* MPANGILIO WA SOKO NA LOGIN/REGISTER */
-.market-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-margin-bottom:15px;
+.muted{color:var(--muted);font-size:13px}
+.price{color:var(--green);font-size:19px;font-weight:bold}
+.tag{
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:20px;
+  background:#edf1f7;
+  color:var(--navy);
+  font-size:12px;
+  margin:3px 3px 3px 0;
 }
-.market-top h2{font-size:18px;margin:0}
-.auth-actions{display:flex;align-items:center;gap:5px}
-.auth-actions button{
-border:0;border-radius:7px;padding:9px 12px;color:white;
-background:var(--navy);font-weight:800
+.offer{
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  margin-top:10px;
+  background:#fbfcfe;
 }
-.auth-actions button:last-child{background:var(--orange)}
-
-/* MENYU YA MISTARI MITATU */
-.menu-wrap{position:relative;display:flex;align-items:center}
-#navMenuBtn{
-display:none;flex:0 0 auto;min-width:52px;font-size:25px;
-padding:8px 14px;color:var(--navy);background:white;border:0
+.product-image{
+  width:100%;
+  max-height:240px;
+  object-fit:contain;
+  border-radius:8px;
+  background:#f0f2f5;
+  margin:8px 0;
 }
-.menu-dropdown{
-position:absolute;top:100%;right:0;width:230px;background:white;
-box-shadow:0 4px 12px #0002;border-radius:10px;padding:7px;z-index:20
+hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+.notice{
+  background:#fff7e9;
+  border-left:4px solid var(--orange);
+  padding:12px;
+  border-radius:6px;
+  font-size:13px;
+  line-height:1.5;
+  margin-bottom:15px;
 }
-.menu-dropdown button{
-display:block;width:100%;min-width:0;text-align:left;padding:13px;
-border:0;border-radius:7px;background:white;color:var(--navy);font-weight:800
-}
-.menu-dropdown button:hover{background:#f3f5f8}
-.menu-dropdown button.logout-option{color:var(--orange)}
-
-/* MUONEKANO WA STATUS ZA TIKETI */
-.status-draft{background:#fff1b8;color:#765500}
-.status-listed{background:#d9f7e5;color:#126b38}
-.status-rejected{background:#ffe0e0;color:#a40000}
-.status-sold{background:transparent;color:#c00000;font-weight:900}
-.status-pending{background:#e6edff;color:#173c8c}
-.status-cancelled{background:#eceff3;color:#475467}
-.status-completed{background:#d9f7e5;color:#126b38}
-.sold-check{color:#16833b;font-size:18px;font-weight:900;margin-right:4px}
-.sold-label{color:#c00000;font-weight:900}
-
-/* COUNTDOWN YA ODA */
-.order-countdown{
-display:inline-block;background:#fff0df;color:#a84300;
-border:1px solid #ffd0a6;border-radius:8px;padding:7px 10px;
-font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;
-margin:5px 0
-}
-.order-countdown.expired{background:#ffe1e1;color:#a40000;border-color:#ffb5b5}
-.payment-box{
-background:#f7f8fa;border:1px solid #e6e9ef;border-radius:9px;
-padding:10px;margin-top:10px
-}
-.payment-box label{font-size:13px;font-weight:800;color:var(--navy)}
-.payment-note{font-size:12px;color:#667085;margin-top:5px}
-.sale-details{font-size:13px;line-height:1.8}
-@media(max-width:380px){
-.market-top h2{font-size:16px}
-.auth-actions button{padding:8px 9px;font-size:12px}
-.order-countdown{font-size:12px}
+.status{font-weight:bold;color:var(--navy)}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){
+  .top{align-items:flex-start;flex-direction:column}
+  nav{width:100%}
+  nav button{flex:1}
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:22px}
 }
 </style>
 </head>
@@ -113,1281 +156,905 @@ padding:10px;margin-top:10px
 <body>
 
 <header>
-<div class="brand">Tiketi<span>Tena</span></div>
-<p>Usipoteze pesa, iuze tena · SGR Tanzania</p>
+  <div class="top">
+    <div class="brand">Soko<span>Papo</span></div>
+    <nav>
+      <button class="active" data-page="market">SOKO</button>
+      <button data-page="request">WEKA HITAJI</button>
+      <button data-page="orders">ODA ZANGU</button>
+      <button data-page="account" id="accountNav">INGIA</button>
+    </nav>
+  </div>
 </header>
-
-<nav>
-<button class="active" data-tab="market">NUNUA TIKETI</button>
-<button id="navLoginBtn">LOGIN</button>
-<button id="navRegisterBtn">REGISTER</button>
-<button id="navSellBtn" data-tab="sell" style="display:none">UZA TIKETI</button>
-
-<div class="menu-wrap">
-<button id="navMenuBtn" aria-label="Fungua menyu">☰</button>
-
-<div id="accountMenu" class="menu-dropdown hidden">
-<button id="menuStatusBtn">STATUS ZA TIKETI</button>
-<button id="menuSalesHistoryBtn">SALES HISTORY</button>
-<button id="menuOrdersBtn">ODA NILIZOOMBA</button>
-<button id="menuAdminBtn" style="display:none">ADMIN</button>
-<button id="menuChangePasswordBtn">CHANGE PASSWORD</button>
-<button id="navLogoutBtn" class="logout-option">LOGOUT</button>
-</div>
-</div>
-</nav>
 
 <main>
 
-<div class="notice">
-Mfumo wa majaribio. Tiketi hazihakikiwi moja kwa moja na TRC. Malipo halisi/escrow bado hayajaunganishwa. Usitume fedha halisi kupitia mfumo huu.
-</div>
+<section id="marketPage">
+  <div class="hero">
+    <h1>Unahitaji bidhaa gani?</h1>
+    <p>Weka hitaji lako. Wauzaji watakutumia ofa zenye picha na bei. Linganisha, chagua unayopenda, kisha lipa baada ya kupokea na kukagua bidhaa.</p>
+  </div>
 
-<!-- SOKO -->
-<section id="market" class="panel">
+  <div class="notice">
+    <b>Jinsi SokoPapo inavyofanya kazi:</b><br>
+    1. Mnunuzi anaweka hitaji la bidhaa.<br>
+    2. Wauzaji wanatuma picha, maelezo na bei zao.<br>
+    3. Mnunuzi analinganisha na kuchagua ofa.<br>
+    4. Muuzaji anapanga usafirishaji na kusasisha hatua za delivery.<br>
+    5. Mnunuzi analipa baada ya kupokea na kukagua bidhaa.
+  </div>
 
-<div class="card">
-<div class="market-top">
-<h2>🎟️ Tiketi zilizopo sokoni</h2>
-</div>
-
-<div class="row">
-<select id="filterFrom">
-<option value="">Kituo cha kuanzia — vyote</option>
-</select>
-<select id="filterTo">
-<option value="">Kituo cha mwisho — vyote</option>
-</select>
-</div>
-
-<input id="filterDate" type="date">
-<button class="action secondary" id="searchBtn">TAFUTA TIKETI</button>
-<div id="tickets" class="muted">Inapakia...</div>
-</div>
+  <div class="card">
+    <h2>Mahitaji ya bidhaa yaliyopo</h2>
+    <p class="muted">Haya ni mahitaji yaliyowekwa na wanunuzi. Unaweza kutuma ofa ikiwa una bidhaa husika.</p>
+    <div id="requestsList">Inapakia mahitaji...</div>
+  </div>
 </section>
 
-<!-- AKAUNTI -->
-<section id="account" class="panel hidden">
+<section id="requestPage" class="hidden">
+  <div class="card">
+    <h2>Weka hitaji la bidhaa</h2>
+    <p class="muted">Eleza bidhaa unayotaka ili wauzaji waweze kukutumia ofa zinazolingana na mahitaji yako.</p>
 
-<div class="card hidden" id="loginCard">
-<h2>Ingia kwenye akaunti</h2>
-<input id="loginEmail" type="email" placeholder="Barua pepe" autocomplete="email">
-<input id="loginPassword" type="password" placeholder="Nenosiri" autocomplete="current-password">
-<button class="action secondary" id="loginBtn">INGIA</button>
-<button class="action" id="forgotPasswordLoginBtn">FORGOT PASSWORD?</button>
-<p id="accountMsg" class="msg muted">Hujaingia.</p>
-</div>
+    <form id="requestForm">
+      <label>Jina la bidhaa *</label>
+      <input id="requestTitle" required placeholder="Mfano: Samsung Galaxy S22 Ultra">
 
-<div class="card hidden" id="signupCard">
-<h2>Fungua akaunti mpya</h2>
-<input id="fullName" placeholder="Jina kamili" autocomplete="name">
-<input id="phone" type="tel" placeholder="Namba ya simu" autocomplete="tel">
-<input id="signupEmail" type="email" placeholder="Barua pepe" autocomplete="email">
-<input id="signupPassword" type="password" placeholder="Nenosiri (angalau herufi 8)" autocomplete="new-password">
-<input id="confirmPassword" type="password" placeholder="Rudia nenosiri" autocomplete="new-password">
-<button class="action" id="signupBtn">JISAJILI</button>
-<p id="signupMsg" class="msg muted"></p>
-<button class="action secondary" id="forgotPasswordBtn">FORGOT PASSWORD?</button>
-<p class="muted">Baada ya kujisajili, angalia barua pepe kuthibitisha akaunti.</p>
-</div>
+      <label>Jamii ya bidhaa</label>
+      <select id="requestCategory">
+        <option value="">Chagua jamii</option>
+        <option>Simu na vifaa vya elektroniki</option>
+        <option>Kompyuta</option>
+        <option>Samani na vifaa vya nyumbani</option>
+        <option>Mavazi na viatu</option>
+        <option>Magari na vipuri</option>
+        <option>Vifaa vya ujenzi</option>
+        <option>Vyakula na bidhaa za matumizi</option>
+        <option>Nyingine</option>
+      </select>
 
-<div class="card hidden" id="resetCard">
-<h2>Weka nenosiri jipya</h2>
-<p class="muted">Andika nenosiri jipya mara mbili.</p>
-<input id="newPassword" type="password" placeholder="Nenosiri jipya (angalau herufi 8)" autocomplete="new-password">
-<input id="confirmNewPassword" type="password" placeholder="Rudia nenosiri jipya" autocomplete="new-password">
-<button class="action" id="saveNewPasswordBtn">HIFADHI NENOSIRI JIPYA</button>
-<p id="resetMsg" class="msg muted"></p>
-</div>
+      <label>Maelezo na sifa unazohitaji *</label>
+      <textarea id="requestDescription" required placeholder="Andika aina, ukubwa, rangi, model, ubora au sifa nyingine muhimu..."></textarea>
 
+      <div class="grid">
+        <div>
+          <label>Idadi *</label>
+          <input id="requestQuantity" type="number" min="1" value="1" required>
+        </div>
+        <div>
+          <label>Bajeti yako (TZS)</label>
+          <input id="requestBudget" type="number" min="0" placeholder="Si lazima">
+        </div>
+      </div>
+
+      <label>Eneo la kufikishiwa bidhaa *</label>
+      <input id="requestLocation" required placeholder="Mfano: Mbezi, Dar es Salaam">
+
+      <label>Tarehe unayohitaji bidhaa</label>
+      <input id="requestDate" type="date">
+
+      <label>Picha ya mfano wa bidhaa (si lazima)</label>
+      <input id="requestImage" type="file" accept="image/*">
+
+      <div class="actions">
+        <button class="primary" type="submit">TUMA HITAJI</button>
+      </div>
+    </form>
+  </div>
 </section>
 
-<!-- CHANGE PASSWORD -->
-<section id="changePassword" class="panel hidden">
-<div class="card">
-<h2>Badilisha nenosiri</h2>
-<p class="muted">Thibitisha nenosiri lako la sasa kabla ya kuweka jipya.</p>
-<input id="currentPassword" type="password" placeholder="Nenosiri la sasa" autocomplete="current-password">
-<input id="changeNewPassword" type="password" placeholder="Nenosiri jipya (angalau herufi 8)" autocomplete="new-password">
-<input id="changeConfirmPassword" type="password" placeholder="Rudia nenosiri jipya" autocomplete="new-password">
-<button class="action" id="changePasswordBtn">BADILISHA NENOSIRI</button>
-<p id="changePasswordMsg" class="msg muted"></p>
-</div>
+<section id="ordersPage" class="hidden">
+  <div class="card">
+    <h2>Oda zangu</h2>
+    <div id="ordersList">Inapakia oda...</div>
+  </div>
 </section>
 
-<!-- UZA TIKETI -->
-<section id="sell" class="panel hidden">
-<div class="card">
-<h2>Weka tiketi sokoni</h2>
-<p class="muted">
-Tangazo litaanza kama rasimu na litaonekana sokoni baada ya Admin kulikagua na kulidhinisha.
-</p>
+<section id="accountPage" class="hidden">
+  <div class="card" id="authCard">
+    <h2 id="authTitle">Ingia kwenye SokoPapo</h2>
 
-<select id="ticketFrom">
-<option value="">Chagua kituo cha kuanzia</option>
-</select>
-<select id="ticketTo">
-<option value="">Chagua kituo cha mwisho</option>
-</select>
+    <form id="authForm">
+      <div id="nameField" class="hidden">
+        <label>Jina kamili</label>
+        <input id="fullName" placeholder="Jina lako kamili">
+      </div>
 
-<div class="row">
-<input id="travelDate" type="date">
-<input id="departureTime" type="time">
-</div>
+      <div id="phoneField" class="hidden">
+        <label>Namba ya simu</label>
+        <input id="phone" placeholder="Mfano: 07XXXXXXXX">
+      </div>
 
-<div class="row">
-<select id="seatClass">
-<option>Economy</option>
-<option>Business</option>
-<option>First Class</option>
-</select>
-<input id="ticketPrice" type="number" min="1" placeholder="Bei TZS">
-</div>
+      <label>Email</label>
+      <input id="email" type="email" required placeholder="Email yako">
 
-<textarea id="ticketNotes" placeholder="Maelezo ya ziada (si lazima)"></textarea>
-<button class="action" id="listTicketBtn">WASILISHA KWA UKAGUZI</button>
-<p id="sellMsg" class="msg muted"></p>
-</div>
-</section>
+      <label>Password</label>
+      <input id="password" type="password" required minlength="6" placeholder="Password">
 
-<!-- STATUS ZA TIKETI NILIZOUZA -->
-<section id="status" class="panel hidden">
-<div class="card">
-<h2>STATUS ZA TIKETI NILIZOUZA</h2>
-<div id="myTickets" class="muted">Hakuna taarifa.</div>
-</div>
-</section>
+      <div class="actions">
+        <button class="primary" type="submit" id="authSubmit">INGIA</button>
+        <button class="lightbtn" type="button" id="showRegister">JISAJILI</button>
+      </div>
+    </form>
 
-<!-- HISTORIA YA MAUZO -->
-<section id="salesHistory" class="panel hidden">
-<div class="card">
-<h2>SALES HISTORY</h2>
-<p class="muted">Historia ya tiketi zako zilizouzwa na malipo yaliyokamilika.</p>
-<div id="mySalesHistory" class="muted">Inapakia historia ya mauzo...</div>
-</div>
-</section>
+    <div class="actions">
+      <button class="lightbtn" type="button" id="forgotBtn">Umesahau password?</button>
+    </div>
 
-<!-- ODA NILIZOOMBA -->
-<section id="orders" class="panel hidden">
-<div class="card">
-<h2>Oda nilizoomba</h2>
-<div id="myOrders" class="muted">Hakuna taarifa.</div>
-</div>
-</section>
+    <div id="resetArea" class="hidden">
+      <hr>
+      <h3>Weka password mpya</h3>
+      <label>Password mpya</label>
+      <input id="newPassword" type="password" minlength="6">
+      <button class="primary" id="savePasswordBtn" type="button">HIFADHI PASSWORD</button>
+    </div>
 
-<!-- ADMIN -->
-<section id="admin" class="panel hidden">
-<div class="card">
-<h2>Admin Dashboard</h2>
-<p class="muted">Sehemu hii inapatikana kwa akaunti yenye role ya admin kwenye Supabase.</p>
-<button class="action secondary" id="refreshAdmin">PAKIA TIKETI ZA UKAGUZI</button>
-<div id="adminTickets" class="muted">Ingia kama Admin.</div>
-</div>
+    <p class="muted" id="authMessage"></p>
+  </div>
+
+  <div class="card hidden" id="profileCard">
+    <h2>Akaunti yangu</h2>
+    <p id="userEmail"></p>
+    <p class="muted">Unaweza kutumia akaunti hii kununua bidhaa au kutuma ofa kama muuzaji.</p>
+    <button class="danger" id="logoutBtn">TOKA KWENYE AKAUNTI</button>
+  </div>
 </section>
 
 </main>
 
-<footer>© TiketiTena · MVP ya majaribio</footer>
+<footer>
+  SokoPapo © 2026 · Soko la bidhaa kwa urahisi
+</footer>
 
 <script>
+/* ==========================================
+   SOKOPAPO CONFIGURATION
+   Weka taarifa zako halisi za Supabase hapa
+========================================== */
 
-/* WEKA SUPABASE URL NA PUBLISHABLE KEY ZAKO HAPA */
-const SUPABASE_URL = 'https://zvqnofkxcwoqjxmsdxwx.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_VJQI6jhl6tPqtbgKGlI_mA_f5VbkAIX';
+const SUPABASE_URL = "WEKA_SUPABASE_URL_YAKO";
+const SUPABASE_ANON_KEY = "WEKA_SUPABASE_PUBLISHABLE_KEY_YAKO";
 
-const APP_URL = 'https://tiketitena.github.io/TiketiTena-app/';
+const APP_URL = window.location.origin + window.location.pathname;
 
-const STATIONS = [
-'Dar es Salaam','Pugu','Soga','Ruvu','Ngerengere',
-'Morogoro','Mkata','Kilosa','Kidete','Gulwe','Igandu','Dodoma'
-];
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+let currentUser = null;
+let authMode = "login";
 
 const $ = id => document.getElementById(id);
 
-let db = null;
-let currentUser = null;
-let currentRole = 'user';
-let orderCountdownInterval = null;
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
-/* NAMBARI ZA MAJARIBIO ZILIZOPO SUPABASE */
-const TEST_PAYMENT_NUMBERS = {
-mpesa:'TEST-MPESA-001',
-mixx_by_yas:'TEST-YAS-001',
-airtel_money:'TEST-AIRTEL-001',
-halopesa:'TEST-HALO-001'
-};
+function money(value){
+  return Number(value || 0).toLocaleString("en-US") + " TZS";
+}
 
-const PAYMENT_METHODS = [
-{value:'mpesa',label:'M-Pesa'},
-{value:'mixx_by_yas',label:'Mixx by Yas'},
-{value:'airtel_money',label:'Airtel Money'},
-{value:'halopesa',label:'HaloPesa'}
+function message(text, isError=false){
+  const el = $("authMessage");
+  el.textContent = text;
+  el.style.color = isError ? "#c0392b" : "#16834a";
+}
+
+function requireLogin(){
+  if(currentUser) return true;
+  showPage("account");
+  message("Tafadhali ingia au jisajili kwanza ili kuendelea.", true);
+  return false;
+}
+
+function showPage(page){
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+
+  $(page + "Page").classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+
+  if(page==="market") loadRequests();
+  if(page==="orders") loadOrders();
+  if(page==="account") updateAccountView();
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const page=button.dataset.page;
+
+    if((page==="request" || page==="orders") && !requireLogin()) return;
+
+    showPage(page);
+  });
+});
+
+function setAuthMode(mode){
+  authMode=mode;
+
+  $("authTitle").textContent=mode==="register" ? "Jisajili SokoPapo" : "Ingia kwenye SokoPapo";
+  $("authSubmit").textContent=mode==="register" ? "JISAJILI" : "INGIA";
+
+  $("nameField").classList.toggle("hidden",mode!=="register");
+  $("phoneField").classList.toggle("hidden",mode!=="register");
+  $("showRegister").classList.toggle("hidden",mode==="register");
+  $("forgotBtn").classList.toggle("hidden",mode==="register");
+  message("");
+}
+
+$("showRegister").addEventListener("click",()=>setAuthMode("register"));
+
+$("authForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  $("authSubmit").disabled=true;
+
+  try{
+    if(authMode==="register"){
+      const fullName=$("fullName").value.trim();
+      const phone=$("phone").value.trim();
+
+      if(!fullName){
+        message("Tafadhali jaza jina lako.",true);
+        return;
+      }
+
+      const {data,error}=await db.auth.signUp({
+        email,
+        password,
+        options:{
+          emailRedirectTo:APP_URL,
+          data:{
+            full_name:fullName,
+            phone:phone
+          }
+        }
+      });
+
+      if(error) throw error;
+
+      if(data.session){
+        currentUser=data.user;
+        message("Usajili umefanikiwa.");
+        updateAccountView();
+      }else{
+        message("Usajili umefanikiwa. Angalia email yako kuthibitisha akaunti.");
+      }
+
+    }else{
+      const {data,error}=await db.auth.signInWithPassword({
+        email,password
+      });
+
+      if(error) throw error;
+
+      currentUser=data.user;
+      message("Umeingia kikamilifu.");
+      updateAccountView();
+      showPage("market");
+    }
+
+  }catch(error){
+    message(error.message || "Kuna tatizo. Jaribu tena.",true);
+  }finally{
+    $("authSubmit").disabled=false;
+  }
+});
+
+$("forgotBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim();
+
+  if(!email){
+    message("Andika email yako kwanza.",true);
+    return;
+  }
+
+  const {error}=await db.auth.resetPasswordForEmail(email,{
+    redirectTo:APP_URL
+  });
+
+  if(error) message(error.message,true);
+  else message("Tumetuma maelekezo ya kubadilisha password kwenye email yako.");
+});
+
+$("savePasswordBtn").addEventListener("click",async()=>{
+  const password=$("newPassword").value;
+
+  if(password.length<6){
+    message("Password iwe na angalau herufi 6.",true);
+    return;
+  }
+
+  const {error}=await db.auth.updateUser({password});
+
+  if(error) message(error.message,true);
+  else{
+    message("Password imebadilishwa.");
+    $("resetArea").classList.add("hidden");
+  }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  const {error}=await db.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  currentUser=null;
+  updateAccountView();
+  showPage("market");
+});
+
+function updateAccountView(){
+  const loggedIn=!!currentUser;
+
+  $("authCard").classList.toggle("hidden",loggedIn);
+  $("profileCard").classList.toggle("hidden",!loggedIn);
+  $("accountNav").textContent=loggedIn ? "AKAUNTI" : "INGIA";
+
+  if(loggedIn){
+    $("userEmail").textContent="Email: "+currentUser.email;
+  }
+}
+
+async function uploadImage(file){
+  if(!file) return null;
+
+  if(!file.type.startsWith("image/")){
+    throw new Error("Faili lazima liwe picha.");
+  }
+
+  if(file.size>5*1024*1024){
+    throw new Error("Picha isiwe kubwa kuliko MB 5.");
+  }
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=currentUser.id+"/"+crypto.randomUUID()+"-"+safeName;
+
+  const {error}=await db.storage
+    .from("sokopapo-images")
+    .upload(path,file,{upsert:false});
+
+  if(error) throw error;
+
+  return path;
+}
+
+function imageURL(path){
+  if(!path) return "";
+
+  const {data}=db.storage
+    .from("sokopapo-images")
+    .getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+/* ==========================================
+   KUTUMA HITAJI LA BIDHAA
+========================================== */
+
+$("requestForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!requireLogin()) return;
+
+  const button=$("requestForm").querySelector("button[type=submit]");
+  button.disabled=true;
+
+  try{
+    let imagePath=null;
+    const file=$("requestImage").files[0];
+
+    if(file) imagePath=await uploadImage(file);
+
+    const payload={
+      buyer_id:currentUser.id,
+      title:$("requestTitle").value.trim(),
+      category:$("requestCategory").value,
+      description:$("requestDescription").value.trim(),
+      quantity:Number($("requestQuantity").value),
+      budget:$("requestBudget").value ? Number($("requestBudget").value) : null,
+      delivery_location:$("requestLocation").value.trim(),
+      wanted_date:$("requestDate").value || null,
+      image_path:imagePath
+    };
+
+    const {error}=await db.from("product_requests").insert(payload);
+
+    if(error) throw error;
+
+    alert("Hitaji lako limetumwa. Wauzaji wataweza kulitazama na kukutumia ofa.");
+
+    $("requestForm").reset();
+    showPage("market");
+
+  }catch(error){
+    alert("Imeshindikana kutuma hitaji: "+error.message);
+  }finally{
+    button.disabled=false;
+  }
+});
+
+/* ==========================================
+   KUONYESHA MAHITAJI NA OFA
+========================================== */
+
+async function loadRequests(){
+  const container=$("requestsList");
+  container.innerHTML="Inapakia mahitaji...";
+
+  const {data:requests,error}=await db
+    .from("product_requests")
+    .select("*")
+    .eq("status","open")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    container.textContent="Imeshindikana kupakia mahitaji: "+error.message;
+    return;
+  }
+
+  if(!requests || requests.length===0){
+    container.innerHTML='<div class="empty">Bado hakuna mahitaji ya bidhaa. Kuwa wa kwanza kuweka hitaji.</div>';
+    return;
+  }
+
+  container.innerHTML="";
+
+  for(const request of requests){
+    const {data:offers}=await db
+      .from("seller_offers")
+      .select("*")
+      .eq("request_id",request.id)
+      .eq("status","active")
+      .order("created_at",{ascending:false});
+
+    const ownRequest=currentUser && request.buyer_id===currentUser.id;
+    const requestImage=request.image_path ? imageURL(request.image_path) : "";
+
+    const card=document.createElement("div");
+    card.className="card";
+
+    card.innerHTML=`
+      <h3>${escapeHTML(request.title)}</h3>
+      <span class="tag">${escapeHTML(request.category || "Bidhaa nyingine")}</span>
+      <span class="tag">Idadi: ${request.quantity}</span>
+
+      ${requestImage ? `<img class="product-image" src="${escapeHTML(requestImage)}" alt="Mfano wa bidhaa">` : ""}
+
+      <p>${escapeHTML(request.description)}</p>
+      <p><b>Eneo:</b> ${escapeHTML(request.delivery_location)}</p>
+      <p><b>Bajeti:</b> ${request.budget ? money(request.budget) : "Haijawekwa"}</p>
+      <p class="muted">Imewekwa: ${new Date(request.created_at).toLocaleString("sw-TZ")}</p>
+
+      <hr>
+      <h3>Ofa za wauzaji (${offers ? offers.length : 0})</h3>
+      <div class="offersArea"></div>
+
+      ${!ownRequest && currentUser ? `
+        <button class="secondary offerToggle" type="button">TUMA OFA YAKO</button>
+        <form class="offerForm hidden">
+          <label>Maelezo ya bidhaa unayouza *</label>
+          <textarea name="description" required placeholder="Eleza bidhaa yako kwa kina..."></textarea>
+
+          <label>Hali ya bidhaa</label>
+          <select name="condition">
+            <option>Mpya</option>
+            <option>Imetumika</option>
+          </select>
+
+          <div class="grid">
+            <div>
+              <label>Bei ya bidhaa (TZS) *</label>
+              <input name="price" type="number" min="1" required>
+            </div>
+            <div>
+              <label>Gharama ya delivery (TZS)</label>
+              <input name="delivery_fee" type="number" min="0" value="0">
+            </div>
+          </div>
+
+          <label>Picha halisi ya bidhaa *</label>
+          <input name="image" type="file" accept="image/*" required>
+
+          <label>Muda wa kufikisha bidhaa</label>
+          <input name="estimate" placeholder="Mfano: Siku 1-2">
+
+          <div class="actions">
+            <button class="primary" type="submit">TUMA OFA</button>
+          </div>
+        </form>
+      ` : ""}
+
+      ${!currentUser ? `<p class="muted">Ingia ili uweze kutuma ofa au kulinganisha bidhaa.</p>` : ""}
+    `;
+
+    const offersArea=card.querySelector(".offersArea");
+
+    if(offers && offers.length){
+      for(const offer of offers){
+        const offerImage=offer.image_path ? imageURL(offer.image_path) : "";
+
+        const offerBox=document.createElement("div");
+        offerBox.className="offer";
+
+        offerBox.innerHTML=`
+          <p class="price">${money(Number(offer.price)+Number(offer.delivery_fee))}</p>
+          <p><b>Bei ya bidhaa:</b> ${money(offer.price)}</p>
+          <p><b>Delivery:</b> ${money(offer.delivery_fee)}</p>
+          <p><b>Hali:</b> ${escapeHTML(offer.condition)}</p>
+          <p>${escapeHTML(offer.description)}</p>
+          ${offerImage ? `<img class="product-image" src="${escapeHTML(offerImage)}" alt="Picha ya bidhaa inayouzwa">` : ""}
+          <p class="muted">Muda wa delivery: ${escapeHTML(offer.delivery_estimate || "Haujatajwa")}</p>
+          <p class="muted">Muuzaji: ${escapeHTML(offer.seller_id.slice(0,8))}</p>
+          ${ownRequest ? `<button class="primary chooseOffer" data-offer="${offer.id}">CHAGUA OFA HII</button>` : ""}
+        `;
+
+        offersArea.appendChild(offerBox);
+      }
+    }else{
+      offersArea.innerHTML='<p class="muted">Bado hakuna ofa. Wauzaji wanaweza kutuma ofa zao hapa.</p>';
+    }
+
+    container.appendChild(card);
+  }
+}
+
+/* ==========================================
+   KUTUMA OFA YA MUUZAJI
+========================================== */
+
+$("requestsList").addEventListener("click",event=>{
+  const toggle=event.target.closest(".offerToggle");
+
+  if(toggle){
+    const form=toggle.parentElement.querySelector(".offerForm");
+    form.classList.toggle("hidden");
+  }
+});
+
+$("requestsList").addEventListener("submit",async event=>{
+  if(!event.target.matches(".offerForm")) return;
+
+  event.preventDefault();
+
+  if(!requireLogin()) return;
+
+  const form=event.target;
+  const requestCard=form.closest(".card");
+  const requestTitle=requestCard.querySelector("h3").textContent;
+
+  const requestId=await findRequestId(requestTitle,requestCard);
+
+  if(!requestId){
+    alert("Imeshindikana kutambua hitaji hili. Refresh ukurasa.");
+    return;
+  }
+
+  const submit=form.querySelector('button[type="submit"]');
+  submit.disabled=true;
+
+  try{
+    const file=form.elements.image.files[0];
+
+    if(!file) throw new Error("Weka picha ya bidhaa.");
+
+    const imagePath=await uploadImage(file);
+
+    const payload={
+      request_id:requestId,
+      seller_id:currentUser.id,
+      description:form.elements.description.value.trim(),
+      condition:form.elements.condition.value,
+      price:Number(form.elements.price.value),
+      delivery_fee:Number(form.elements.delivery_fee.value || 0),
+      image_path:imagePath,
+      delivery_estimate:form.elements.estimate.value.trim() || null
+    };
+
+    const {error}=await db.from("seller_offers").insert(payload);
+
+    if(error) throw error;
+
+    alert("OFA yako imetumwa kwa mnunuzi.");
+    loadRequests();
+
+  }catch(error){
+    alert("Imeshindikana kutuma ofa: "+error.message);
+  }finally{
+    submit.disabled=false;
+  }
+});
+
+/* Tunahifadhi ID halisi ya ombi kwenye element kwa usahihi */
+async function findRequestId(title,card){
+  const {data,error}=await db
+    .from("product_requests")
+    .select("id,title")
+    .eq("title",title)
+    .eq("status","open")
+    .order("created_at",{ascending:false});
+
+  if(error || !data || !data.length) return null;
+
+  const cards=[...$("requestsList").querySelectorAll(":scope > .card")];
+  const index=cards.indexOf(card);
+
+  return data.find(item=>item.title===title)?.id || null;
+}
+
+/* ==========================================
+   MNUNUZI KUCHAGUA OFA
+========================================== */
+
+$("requestsList").addEventListener("click",async event=>{
+  const button=event.target.closest(".chooseOffer");
+  if(!button) return;
+
+  if(!requireLogin()) return;
+
+  const confirmChoice=confirm(
+    "Una uhakika unataka kuchagua ofa hii? Ofa nyingine za hitaji hili zitafungwa."
+  );
+
+  if(!confirmChoice) return;
+
+  button.disabled=true;
+
+  try{
+    const {data,error}=await db.rpc("choose_seller_offer",{
+      p_offer_id:button.dataset.offer
+    });
+
+    if(error) throw error;
+
+    alert("Umechagua ofa. Oda yako imetengenezwa. Muuzaji ataendelea na maandalizi ya delivery.");
+    showPage("orders");
+
+  }catch(error){
+    alert("Imeshindikana kuchagua ofa: "+error.message);
+    button.disabled=false;
+  }
+});
+
+/* ==========================================
+   ODA NA DELIVERY TRACKING
+========================================== */
+
+const deliveryStages=[
+  ["accepted","Muuzaji amepokea oda"],
+  ["preparing","Bidhaa inaandaliwa"],
+  ["handed_to_courier","Imekabidhiwa kwa msafirishaji"],
+  ["in_transit","Ipo safarini"],
+  ["near_buyer","Imekaribia kufika"],
+  ["delivered","Imefikishwa"]
 ];
 
-function say(id,msg){
-$(id).textContent = msg;
+async function loadOrders(){
+  const container=$("ordersList");
+  container.innerHTML="Inapakia oda...";
+
+  if(!currentUser){
+    container.textContent="Ingia kwanza kuona oda zako.";
+    return;
+  }
+
+  const {data:orders,error}=await db
+    .from("orders")
+    .select("*")
+    .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    container.textContent="Imeshindikana kupakia oda: "+error.message;
+    return;
+  }
+
+  if(!orders || !orders.length){
+    container.innerHTML='<div class="empty">Bado huna oda. Oda zitaonekana hapa baada ya mnunuzi kuchagua ofa.</div>';
+    return;
+  }
+
+  container.innerHTML="";
+
+  for(const order of orders){
+    const isBuyer=order.buyer_id===currentUser.id;
+
+    const {data:updates}=await db
+      .from("delivery_updates")
+      .select("*")
+      .eq("order_id",order.id)
+      .order("created_at",{ascending:true});
+
+    const latest=updates && updates.length ? updates[updates.length-1] : null;
+
+    const box=document.createElement("div");
+    box.className="card";
+
+    box.innerHTML=`
+      <h3>Oda #${escapeHTML(order.id.slice(0,8))}</h3>
+      <p><b>Jukumu lako:</b> ${isBuyer ? "Mnunuzi" : "Muuzaji"}</p>
+      <p><b>Bei ya bidhaa:</b> ${money(order.amount)}</p>
+      <p><b>Delivery:</b> ${money(order.delivery_fee)}</p>
+      <p class="price">Jumla: ${money(Number(order.amount)+Number(order.delivery_fee))}</p>
+      <p><b>Hali ya oda:</b> <span class="status">${escapeHTML(order.status)}</span></p>
+      <p><b>Malipo:</b> <span class="status">${escapeHTML(order.payment_status)}</span></p>
+      <hr>
+      <h3>Ufuatiliaji wa delivery</h3>
+      <div class="tracking"></div>
+      ${!isBuyer ? `
+        <label>Sasisha hatua ya delivery</label>
+        <select class="stageSelect">
+          ${deliveryStages.map(stage=>`<option value="${stage[0]}">${stage[1]}</option>`).join("")}
+        </select>
+        <label>Maelezo ya ziada (si lazima)</label>
+        <input class="stageNote" placeholder="Mfano: Atapigiwa simu akifika">
+        <button class="secondary updateDelivery" data-order="${order.id}">SASISHA DELIVERY</button>
+      ` : ""}
+      ${isBuyer && order.status!=="received" && order.status!=="cancelled" ? `
+        <button class="primary confirmReceived" data-order="${order.id}">NIMEPOKEA NA KUKAGUA BIDHAA</button>
+      ` : ""}
+      ${!isBuyer && order.payment_status==="buyer_confirmed" ? `
+        <button class="primary confirmPayment" data-order="${order.id}">THIBITISHA NIMEPOKEA MALIPO</button>
+      ` : ""}
+    `;
+
+    const tracking=box.querySelector(".tracking");
+
+    if(updates && updates.length){
+      updates.forEach(update=>{
+        const stageName=deliveryStages.find(s=>s[0]===update.stage);
+        const item=document.createElement("p");
+        item.innerHTML=`
+          <span class="tag">${escapeHTML(stageName ? stageName[1] : update.stage)}</span>
+          <br><span class="muted">${new Date(update.created_at).toLocaleString("sw-TZ")}</span>
+          ${update.note ? `<br>${escapeHTML(update.note)}` : ""}
+        `;
+        tracking.appendChild(item);
+      });
+    }else{
+      tracking.innerHTML='<p class="muted">Bado hakuna taarifa ya delivery. Muuzaji ataweka taarifa kadri usafirishaji unavyoendelea.</p>';
+    }
+
+    container.appendChild(box);
+  }
 }
 
-function esc(v){
-return String(v??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-}
+/* Muuzaji anasasisha hatua za delivery */
+$("ordersList").addEventListener("click",async event=>{
+  const button=event.target.closest(".updateDelivery");
+  if(!button) return;
 
-function money(v){
-return 'TZS '+Number(v||0).toLocaleString('en-US');
-}
+  const box=button.closest(".card");
+  const stage=box.querySelector(".stageSelect").value;
+  const note=box.querySelector(".stageNote").value.trim();
 
-function ticketDepartureDateTime(ticket){
-if(!ticket?.travel_date)return null;
-return new Date(ticket.travel_date+'T'+String(ticket.departure_time||'00:00').slice(0,5)+':00');
-}
+  button.disabled=true;
 
-function isTicketExpired(ticket){
-const departure=ticketDepartureDateTime(ticket);
-return !departure||Number.isNaN(departure.getTime())||departure.getTime()<=Date.now();
-}
+  try{
+    const {error}=await db.from("delivery_updates").insert({
+      order_id:button.dataset.order,
+      seller_id:currentUser.id,
+      stage,
+      note:note || null
+    });
 
-function statusName(s){
-return ({
-draft:'Rasimu',
-pending:'Inasubiri',
-listed:'Imethibitishwa',
-rejected:'Imekataliwa',
-sold:'SOLD',
-cancelled:'Imeghairiwa',
-completed:'Imekamilika'
-})[s]||s||'Haijulikani';
-}
+    if(error) throw error;
 
-function statusHTML(status){
-if(status==='sold'){
-return '<span class="sold-check">✓</span><span class="sold-label">SOLD</span>';
-}
-const classes={
-draft:'status-draft',
-listed:'status-listed',
-rejected:'status-rejected',
-pending:'status-pending',
-cancelled:'status-cancelled',
-completed:'status-completed'
-};
-return `<span class="status ${classes[status]||''}">${esc(statusName(status))}</span>`;
-}
+    alert("Taarifa ya delivery imesasishwa.");
+    loadOrders();
 
-/* COUNTDOWN YA ODA */
-function updateOrderCountdowns(){
-document.querySelectorAll('.order-countdown[data-deadline]').forEach(el=>{
-const deadline=new Date(el.dataset.deadline).getTime();
-const remaining=Math.max(0,deadline-Date.now());
-
-if(!Number.isFinite(deadline)){
-el.textContent='Muda haupatikani';
-return;
-}
-
-if(remaining<=0){
-el.textContent='00:00 — MUDA UMEISHA';
-el.classList.add('expired');
-return;
-}
-
-const totalSeconds=Math.floor(remaining/1000);
-const minutes=Math.floor(totalSeconds/60);
-const seconds=totalSeconds%60;
-
-el.textContent=
-String(minutes).padStart(2,'0')+':'+
-String(seconds).padStart(2,'0');
-});
-}
-
-function startOrderCountdown(){
-if(orderCountdownInterval){
-clearInterval(orderCountdownInterval);
-}
-updateOrderCountdowns();
-orderCountdownInterval=setInterval(updateOrderCountdowns,1000);
-}
-
-/* KUBADILI SEHEMU ZA APP */
-function showTab(id){
-
-if(id==='sell'&&!currentUser){
-$('loginCard').classList.remove('hidden');
-$('signupCard').classList.add('hidden');
-$('resetCard').classList.add('hidden');
-id='account';
-}
-
-if(id==='admin'&&(!currentUser||currentRole!=='admin')){
-alert('Huna ruhusa ya kufungua sehemu ya Admin.');
-id='market';
-}
-
-if(id==='changePassword'&&!currentUser){
-alert('Ingia kwanza kwenye akaunti yako.');
-id='account';
-}
-
-if(id==='salesHistory'&&!currentUser){
-alert('Ingia kwanza kwenye akaunti yako.');
-id='account';
-}
-
-document.querySelectorAll('[data-tab]').forEach(b=>
-b.classList.toggle('active',b.dataset.tab===id)
-);
-
-document.querySelectorAll('.panel').forEach(p=>
-p.classList.toggle('hidden',p.id!==id)
-);
-
-if(id==='status'||id==='orders'||id==='salesHistory')loadDashboard();
-if(id==='admin')loadAdmin();
-}
-
-document.querySelectorAll('[data-tab]').forEach(b=>{
-b.onclick=()=>showTab(b.dataset.tab);
+  }catch(error){
+    alert("Imeshindikana kusasisha delivery: "+error.message);
+  }finally{
+    button.disabled=false;
+  }
 });
 
-/* MENYU YA AKAUNTI */
-$('navMenuBtn').onclick=()=>{
-$('accountMenu').classList.toggle('hidden');
-};
+/* Mnunuzi anathibitisha kupokea bidhaa */
+$("ordersList").addEventListener("click",async event=>{
+  const button=event.target.closest(".confirmReceived");
+  if(!button) return;
 
-$('menuStatusBtn').onclick=()=>{
-$('accountMenu').classList.add('hidden');
-showTab('status');
-};
+  if(!confirm("Thibitisha kuwa umepokea na kukagua bidhaa?")) return;
 
-$('menuSalesHistoryBtn').onclick=()=>{
-$('accountMenu').classList.add('hidden');
-showTab('salesHistory');
-};
+  button.disabled=true;
 
-$('menuOrdersBtn').onclick=()=>{
-$('accountMenu').classList.add('hidden');
-showTab('orders');
-};
+  try{
+    const {error}=await db.rpc("buyer_confirm_received",{
+      p_order_id:button.dataset.order
+    });
 
-$('menuAdminBtn').onclick=()=>{
-$('accountMenu').classList.add('hidden');
-showTab('admin');
-};
+    if(error) throw error;
 
-$('menuChangePasswordBtn').onclick=()=>{
-$('accountMenu').classList.add('hidden');
-$('changePasswordMsg').textContent='';
-showTab('changePassword');
-};
+    alert("Umethibitisha kupokea bidhaa. Sasa muuzaji anaweza kuthibitisha kupokea malipo.");
+    loadOrders();
 
-/* LOGIN NA REGISTER */
-$('navLoginBtn').onclick=()=>{
-$('loginCard').classList.remove('hidden');
-$('signupCard').classList.add('hidden');
-$('resetCard').classList.add('hidden');
-showTab('account');
-};
-
-$('navRegisterBtn').onclick=()=>{
-$('signupCard').classList.remove('hidden');
-$('loginCard').classList.add('hidden');
-$('resetCard').classList.add('hidden');
-showTab('account');
-};
-
-/* VITUO VYA SGR */
-function fillStations(){
-['filterFrom','filterTo','ticketFrom','ticketTo'].forEach(id=>{
-STATIONS.forEach(s=>$(id).add(new Option(s,s)));
-});
-}
-
-/* HALI YA AKAUNTI */
-function updateAuthUI(){
-
-say('accountMsg',currentUser?'Umeingia: '+currentUser.email:'Hujaingia.');
-
-$('navLoginBtn').style.display=currentUser?'none':'block';
-$('navRegisterBtn').style.display=currentUser?'none':'block';
-$('navSellBtn').style.display=currentUser?'block':'none';
-$('navMenuBtn').style.display=currentUser?'block':'none';
-
-$('menuAdminBtn').style.display=
-(currentUser&&currentRole==='admin')?'block':'none';
-
-$('menuChangePasswordBtn').style.display=
-currentUser?'block':'none';
-
-$('menuSalesHistoryBtn').style.display=
-currentUser?'block':'none';
-}
-
-/* SOKO */
-async function loadTickets(){
-
-if(!db)return;
-
-let q=db.from('tickets')
-.select('*')
-.eq('status','listed')
-.order('created_at',{ascending:false});
-
-if($('filterFrom').value)
-q=q.eq('from_city',$('filterFrom').value);
-
-if($('filterTo').value)
-q=q.eq('to_city',$('filterTo').value);
-
-if($('filterDate').value)
-q=q.eq('travel_date',$('filterDate').value);
-
-let {data,error}=await q;
-
-if(error){
-say('tickets','Imeshindikana kupakia tiketi: '+error.message);
-return;
-}
-
-data=(data||[]).filter(t=>!isTicketExpired(t));
-
-if(!data.length){
-say('tickets','Hakuna tiketi zilizopatikana kwa vigezo hivi.');
-return;
-}
-
-$('tickets').innerHTML=data.map(t=>`
-<article class="ticket">
-<b>${esc(t.from_city)} → ${esc(t.to_city)}</b>
-<p class="muted">${esc(t.travel_date)} · ${esc(t.departure_time||'')} · ${esc(t.seat_class||'')}</p>
-<p class="price">${money(t.price)}</p>
-<p class="muted">${esc(t.notes||'')}</p>
-${statusHTML('listed')}
-<button class="action buyBtn" data-id="${esc(t.id)}">OMBA KUNUNUA</button>
-</article>
-`).join('');
-
-document.querySelectorAll('.buyBtn').forEach(b=>{
-b.onclick=()=>createOrder(b.dataset.id);
-});
-}
-
-/* ODA MPYA */
-async function createOrder(ticketId){
-
-if(!currentUser){
-alert('Ingia kwanza ili kuomba kununua tiketi.');
-$('loginCard').classList.remove('hidden');
-$('signupCard').classList.add('hidden');
-showTab('account');
-return;
-}
-
-/* KAGUA TIKETI IKIWA BADO IPO SOKONI NA MUDA HAUJAISHA */
-const {data:ticket,error:ticketError}=await db.from('tickets')
-.select('id,status,travel_date,departure_time,seller_id')
-.eq('id',ticketId)
-.maybeSingle();
-
-if(ticketError||!ticket){
-alert('Tiketi haipatikani. Tafadhali pakia upya soko.');
-await loadTickets();
-return;
-}
-
-if(ticket.status!=='listed'||isTicketExpired(ticket)){
-alert('Tiketi hii haiwezi kuagizwa kwa sasa.');
-await loadTickets();
-return;
-}
-
-if(ticket.seller_id===currentUser.id){
-alert('Huwezi kuomba kununua tiketi yako mwenyewe.');
-return;
-}
-
-/* MNUNUZI ASIWE NA ODA NYINGINE INAYOSUBIRI KWA TIKETI HIYO HIYO */
-const {data:existing,error:existingError}=await db.from('ticket_orders')
-.select('id,status,payment_status')
-.eq('buyer_id',currentUser.id)
-.eq('ticket_id',ticketId)
-.eq('status','pending')
-.maybeSingle();
-
-if(existingError){
-alert('Imeshindikana kukagua oda yako: '+existingError.message);
-return;
-}
-
-if(existing){
-alert('Tayari una oda ya tiketi hii inayosubiri malipo. Angalia sehemu ya ODA NILIZOOMBA.');
-return;
-}
-
-if(!confirm('Unataka kutengeneza oda ya tiketi hii? Oda itakupa dakika 10 za kukamilisha malipo ya majaribio.')){
-return;
-}
-
-const {error}=await db.from('ticket_orders').insert({
-buyer_id:currentUser.id,
-ticket_id:ticketId
+  }catch(error){
+    alert(error.message);
+    button.disabled=false;
+  }
 });
 
-if(error){
-if(error.code==='23505'){
-alert('Tiketi hii tayari ina oda inayosubiri malipo. Huwezi kuomba tiketi hiyo tena mpaka oda ya awali ikamilike au iishe muda.');
-}else{
-alert('Oda haikuundwa: '+error.message);
-}
-return;
-}
+/* Muuzaji anathibitisha kupokea malipo */
+$("ordersList").addEventListener("click",async event=>{
+  const button=event.target.closest(".confirmPayment");
+  if(!button) return;
 
-alert('Oda imetengenezwa. Una dakika 10 za kukamilisha malipo ya majaribio. Fungua sehemu ya ODA NILIZOOMBA.');
-await loadDashboard();
-showTab('orders');
-}
+  if(!confirm("Thibitisha kuwa umepokea malipo kutoka kwa mnunuzi?")) return;
 
-/* MALIPO YA MAJARIBIO */
-async function makeTestPayment(orderId){
+  button.disabled=true;
 
-const methodElement=$('paymentMethod-'+orderId);
-const method=methodElement?.value;
+  try{
+    const {error}=await db.rpc("seller_confirm_payment",{
+      p_order_id:button.dataset.order
+    });
 
-if(!method||!TEST_PAYMENT_NUMBERS[method]){
-alert('Chagua mtandao wa malipo kwanza.');
-return;
-}
+    if(error) throw error;
 
-const methodLabel=PAYMENT_METHODS.find(m=>m.value===method)?.label||method;
+    alert("Malipo yamethibitishwa na oda imekamilika.");
+    loadOrders();
 
-if(!confirm(
-'Umechagua '+methodLabel+'.\n\nHaya ni malipo ya MAJARIBIO tu. Hakuna fedha halisi zitakazotumwa au kukatwa. Unaendelea?'
-)){
-return;
-}
-
-const button=$('payBtn-'+orderId);
-if(button){
-button.disabled=true;
-button.textContent='Inathibitisha malipo...';
-}
-
-try{
-
-const {data,error}=await db.rpc('simulate_test_payment',{
-p_order_id:orderId,
-p_payment_method:method,
-p_test_phone:TEST_PAYMENT_NUMBERS[method]
+  }catch(error){
+    alert(error.message);
+    button.disabled=false;
+  }
 });
 
-if(error)throw error;
+/* ==========================================
+   KUANZISHA APP NA AUTH SESSION
+========================================== */
 
-if(data?.success===false){
-throw new Error(data.message||'Malipo hayakuthibitishwa.');
+async function initializeApp(){
+  const {data,error}=await db.auth.getSession();
+
+  if(error){
+    console.error(error);
+  }
+
+  currentUser=data.session ? data.session.user : null;
+
+  updateAccountView();
+
+  const params=new URLSearchParams(window.location.search);
+
+  if(window.location.hash.includes("type=recovery") || params.get("type")==="recovery"){
+    $("resetArea").classList.remove("hidden");
+    showPage("account");
+  }else{
+    showPage("market");
+  }
 }
 
-alert('Malipo ya majaribio yamekamilika. Tafadhali angalia hali ya oda yako.');
+db.auth.onAuthStateChange((event,session)=>{
+  currentUser=session ? session.user : null;
+  updateAccountView();
 
-await loadDashboard();
-await loadTickets();
-
-}catch(error){
-alert('Malipo hayajakamilika: '+(error.message||'Jaribu tena.'));
-}finally{
-if(button){
-button.disabled=false;
-button.textContent='THIBITISHA MALIPO YA MAJARIBIO';
-}
-}
-}
-
-/* DASHBOARD */
-async function loadDashboard(){
-
-if(!db||!currentUser){
-say('myTickets','Ingia kwanza.');
-say('myOrders','Ingia kwanza.');
-say('mySalesHistory','Ingia kwanza.');
-return;
-}
-
-/* TIKETI ZOTE ZA MUUZAJI - HATA ZILIZO KWISHA MUDA */
-let {data:tickets,error:te}=await db.from('tickets')
-.select('*')
-.eq('seller_id',currentUser.id)
-.order('created_at',{ascending:false});
-
-$('myTickets').innerHTML=te?esc(te.message):
-(!tickets?.length?'Bado hujaweka tiketi.':
-tickets.map(t=>`
-<div class="ticket">
-<b>${esc(t.from_city)} → ${esc(t.to_city)}</b>
-<p>${esc(t.travel_date)} · ${esc(t.departure_time||'')} · ${esc(t.seat_class||'')}</p>
-<p>${money(t.price)}</p>
-${statusHTML(t.status)}
-${isTicketExpired(t)?'<p class="muted">Muda wa safari umepita. Tiketi imehifadhiwa kwenye kumbukumbu.</p>':''}
-</div>
-`).join(''));
-
-/* ODA ZA MNUNUZI */
-let {data:orders,error:oe}=await db.from('ticket_orders')
-.select('id,amount,status,created_at,payment_deadline,payment_status,payment_method,payment_reference,paid_at,tickets(from_city,to_city,travel_date,departure_time,seat_class)')
-.eq('buyer_id',currentUser.id)
-.order('created_at',{ascending:false});
-
-if(oe){
-$('myOrders').innerHTML=esc(oe.message);
-}else if(!orders?.length){
-$('myOrders').innerHTML='Bado hujaweka oda.';
-}else{
-
-$('myOrders').innerHTML=orders.map(o=>{
-
-const ticket=o.tickets||{};
-const unpaidPending=o.status==='pending'&&o.payment_status==='unpaid'&&o.payment_deadline;
-const paymentSuccessful=o.payment_status==='successful';
-
-return `
-<div class="ticket">
-<b>${esc(ticket.from_city||'')} → ${esc(ticket.to_city||'')}</b>
-
-<p class="muted">
-${esc(ticket.travel_date||'')} ·
-${esc(ticket.departure_time||'')} ·
-${esc(ticket.seat_class||'')}
-</p>
-
-<p class="price">${money(o.amount)}</p>
-
-<p>Hali ya oda: ${statusHTML(o.status)}</p>
-
-<p>Hali ya malipo:
-${paymentSuccessful?
-'<span class="status status-completed">MALIPO YAMEFANIKIWA</span>':
-`<span class="status">${esc(o.payment_status||'Haijulikani')}</span>`}
-</p>
-
-${o.payment_method?`<p class="muted">Mtandao: ${esc(PAYMENT_METHODS.find(m=>m.value===o.payment_method)?.label||o.payment_method)}</p>`:''}
-
-${o.payment_reference?`<p class="muted">Payment reference: ${esc(o.payment_reference)}</p>`:''}
-
-${o.paid_at?`<p class="muted">Tarehe ya malipo: ${esc(new Date(o.paid_at).toLocaleString('sw-TZ'))}</p>`:''}
-
-${unpaidPending?`
-<div class="payment-box">
-<label for="paymentMethod-${esc(o.id)}">CHAGUA MTANDAO WA MALIPO</label>
-<select id="paymentMethod-${esc(o.id)}">
-<option value="">Chagua mtandao</option>
-${PAYMENT_METHODS.map(m=>`<option value="${m.value}">${m.label}</option>`).join('')}
-</select>
-<button class="action" id="payBtn-${esc(o.id)}" onclick="makeTestPayment('${esc(o.id)}')">
-THIBITISHA MALIPO YA MAJARIBIO
-</button>
-<p class="payment-note">Huu ni mfumo wa majaribio. Hautumi payment prompt halisi na hautoi fedha kwenye simu.</p>
-</div>
-
-<p class="muted">Muda wa kulipia:</p>
-<div class="order-countdown" data-deadline="${esc(o.payment_deadline)}">Inahesabu...</div>
-`:''}
-
-${o.status==='cancelled'?'<p class="muted">Oda hii imeghairiwa. Unaweza kuomba tiketi nyingine ikiwa bado ipo sokoni.</p>':''}
-</div>
-`;
-}).join('');
-
-startOrderCountdown();
-}
-
-/* HISTORIA YA MAUZO YA MUUZAJI */
-let {data:sales,error:se}=await db.from('ticket_orders')
-.select('id,amount,status,created_at,payment_status,payment_method,payment_reference,paid_at,tickets!inner(from_city,to_city,travel_date,departure_time,seat_class,seller_id)')
-.eq('tickets.seller_id',currentUser.id)
-.eq('status','completed')
-.order('created_at',{ascending:false});
-
-if(se){
-$('mySalesHistory').innerHTML=
-'<p class="muted">Imeshindikana kupakia historia ya mauzo: '+esc(se.message)+'</p>';
-}else if(!sales?.length){
-$('mySalesHistory').innerHTML='Bado hakuna mauzo yaliyokamilika.';
-}else{
-$('mySalesHistory').innerHTML=sales.map(s=>{
-const t=s.tickets||{};
-const method=PAYMENT_METHODS.find(m=>m.value===s.payment_method)?.label||s.payment_method||'Haijatajwa';
-
-return `
-<div class="ticket">
-<b>${esc(t.from_city||'')} → ${esc(t.to_city||'')}</b>
-<div class="sale-details">
-<div><b>Tarehe ya safari:</b> ${esc(t.travel_date||'')}</div>
-<div><b>Muda wa kuondoka:</b> ${esc(t.departure_time||'')}</div>
-<div><b>Daraja:</b> ${esc(t.seat_class||'')}</div>
-<div><b>Bei ya mauzo:</b> ${money(s.amount)}</div>
-<div><b>Tarehe ya mauzo:</b> ${esc(new Date(s.paid_at||s.created_at).toLocaleString('sw-TZ'))}</div>
-<div><b>Njia ya malipo:</b> ${esc(method)}</div>
-<div><b>Hali ya malipo:</b> <span class="status status-completed">YAMEFANIKIWA</span></div>
-${s.payment_reference?`<div><b>Payment reference:</b> ${esc(s.payment_reference)}</div>`:''}
-</div>
-</div>
-`;
-}).join('');
-}
-
-}
-
-/* ADMIN */
-async function loadAdmin(){
-
-if(!db||!currentUser){
-say('adminTickets','Ingia kwanza.');
-return;
-}
-
-if(currentRole!=='admin'){
-say('adminTickets','Huna ruhusa ya Admin.');
-return;
-}
-
-let {data,error}=await db.from('tickets')
-.select('*')
-.in('status',['draft','pending'])
-.order('created_at',{ascending:true});
-
-if(error){
-say('adminTickets','Imeshindikana: '+error.message);
-return;
-}
-
-data=(data||[]).filter(t=>!isTicketExpired(t));
-
-if(!data.length){
-say('adminTickets','Hakuna tiketi zinazosubiri ukaguzi.');
-return;
-}
-
-$('adminTickets').innerHTML=data.map(t=>`
-<div class="ticket">
-<b>${esc(t.from_city)} → ${esc(t.to_city)}</b>
-<p>${esc(t.travel_date)} · ${esc(t.departure_time||'')} · ${esc(t.seat_class)}</p>
-<p class="price">${money(t.price)}</p>
-<p class="muted">${esc(t.notes||'')}</p>
-${statusHTML(t.status)}
-<button class="action small approveBtn" data-id="${esc(t.id)}">IDHINISHA</button>
-<button class="action secondary small rejectBtn" data-id="${esc(t.id)}">KATAA</button>
-</div>
-`).join('');
-
-document.querySelectorAll('.approveBtn').forEach(b=>{
-b.onclick=()=>reviewTicket(b.dataset.id,'listed');
+  if(event==="PASSWORD_RECOVERY"){
+    $("resetArea").classList.remove("hidden");
+    showPage("account");
+  }
 });
 
-document.querySelectorAll('.rejectBtn').forEach(b=>{
-b.onclick=()=>reviewTicket(b.dataset.id,'rejected');
-});
-}
-
-async function reviewTicket(id,status){
-
-if(currentRole!=='admin')return alert('Huna ruhusa.');
-
-let {error}=await db.from('tickets')
-.update({status})
-.eq('id',id);
-
-if(error){
-alert('Imeshindikana: '+error.message);
-return;
-}
-
-alert('Hali ya tiketi imebadilishwa: '+statusName(status));
-loadAdmin();
-}
-
-/* USAJILI MPYA */
-$('signupBtn').onclick=async()=>{
-
-if(!db){
-say('signupMsg','Supabase haijaunganishwa.');
-return;
-}
-
-const name=$('fullName').value.trim();
-const phone=$('phone').value.trim();
-const email=$('signupEmail').value.trim();
-const password=$('signupPassword').value;
-const confirmPassword=$('confirmPassword').value;
-
-if(!name||!phone||!email||!password||!confirmPassword){
-say('signupMsg','Tafadhali jaza taarifa zote.');
-return;
-}
-
-if(password.length<8){
-say('signupMsg','Nenosiri lazima liwe na herufi 8 au zaidi.');
-return;
-}
-
-if(password!==confirmPassword){
-say('signupMsg','Nenosiri ulizoandika hazifanani.');
-return;
-}
-
-const btn=$('signupBtn');
-btn.disabled=true;
-btn.textContent='Inasajili...';
-
-try{
-
-const {data,error}=await db.auth.signUp({
-email:email,
-password:password,
-options:{
-emailRedirectTo:APP_URL,
-data:{full_name:name,phone:phone}
-}
-});
-
-if(error)throw error;
-
-if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
-alert('Akaunti hii inaonekana tayari imesajiliwa. Jaribu kuingia au kutumia Forgot Password.');
-return;
-}
-
-$('fullName').value='';
-$('phone').value='';
-$('signupEmail').value='';
-$('signupPassword').value='';
-$('confirmPassword').value='';
-
-if(data.session){
-alert('Akaunti imefunguliwa kikamilifu.');
-}else{
-alert('Usajili umepokelewa. Tafadhali angalia email yako na ubofye link ya kuthibitisha akaunti.');
-}
-
-say('signupMsg',data.session?
-'Umejisajili na kuingia.':
-'Taarifa za usajili zimepokelewa. Thibitisha akaunti kupitia email yako.');
-
-}catch(error){
-say('signupMsg','Usajili umeshindikana: '+(error.message||'Jaribu tena.'));
-}finally{
-btn.disabled=false;
-btn.textContent='JISAJILI';
-}
-};
-
-/* FORGOT PASSWORD */
-async function sendPasswordReset(){
-
-if(!db){
-say('accountMsg','Supabase haijaunganishwa.');
-return;
-}
-
-const email=!$('loginCard').classList.contains('hidden')?
-$('loginEmail').value.trim():
-$('signupEmail').value.trim();
-
-if(!email){
-alert('Andika email yako kwenye sehemu ya Barua pepe kwanza.');
-if(!$('loginCard').classList.contains('hidden'))$('loginEmail').focus();
-else $('signupEmail').focus();
-return;
-}
-
-const buttons=[$('forgotPasswordBtn'),$('forgotPasswordLoginBtn')].filter(Boolean);
-buttons.forEach(btn=>{
-btn.disabled=true;
-btn.textContent='Inatuma...';
-});
-
-try{
-
-const {error}=await db.auth.resetPasswordForEmail(email,{
-redirectTo:APP_URL
-});
-
-if(error)throw error;
-alert('Ombi limepokelewa. Angalia email yako kwa link ya kubadilisha nenosiri.');
-
-}catch(error){
-alert('Imeshindikana kutuma link: '+error.message);
-}finally{
-
-if($('forgotPasswordBtn')){
-$('forgotPasswordBtn').disabled=false;
-$('forgotPasswordBtn').textContent='FORGOT PASSWORD?';
-}
-
-if($('forgotPasswordLoginBtn')){
-$('forgotPasswordLoginBtn').disabled=false;
-$('forgotPasswordLoginBtn').textContent='FORGOT PASSWORD?';
-}
-}
-}
-
-$('forgotPasswordBtn').onclick=sendPasswordReset;
-$('forgotPasswordLoginBtn').onclick=sendPasswordReset;
-
-/* KUWEKA NENOSIRI JIPYA */
-$('saveNewPasswordBtn').onclick=async()=>{
-
-const password=$('newPassword').value;
-const confirmPassword=$('confirmNewPassword').value;
-
-if(password.length<8){
-say('resetMsg','Nenosiri lazima liwe na herufi 8 au zaidi.');
-return;
-}
-
-if(password!==confirmPassword){
-say('resetMsg','Nenosiri ulizoandika hazifanani.');
-return;
-}
-
-const btn=$('saveNewPasswordBtn');
-btn.disabled=true;
-btn.textContent='Inahifadhi...';
-
-try{
-
-const {error}=await db.auth.updateUser({password:password});
-if(error)throw error;
-
-$('newPassword').value='';
-$('confirmNewPassword').value='';
-
-say('resetMsg','Nenosiri limebadilishwa. Sasa unaweza kuingia kwa nenosiri jipya.');
-alert('Nenosiri lako limebadilishwa kikamilifu.');
-
-$('resetCard').classList.add('hidden');
-$('signupCard').classList.remove('hidden');
-
-}catch(error){
-say('resetMsg','Imeshindikana kubadilisha nenosiri: '+error.message);
-}finally{
-btn.disabled=false;
-btn.textContent='HIFADHI NENOSIRI JIPYA';
-}
-};
-
-/* CHANGE PASSWORD */
-$('changePasswordBtn').onclick=async()=>{
-
-if(!db||!currentUser){
-say('changePasswordMsg','Ingia kwanza kwenye akaunti yako.');
-return;
-}
-
-const currentPassword=$('currentPassword').value;
-const newPassword=$('changeNewPassword').value;
-const confirmPassword=$('changeConfirmPassword').value;
-
-if(!currentPassword||!newPassword||!confirmPassword){
-say('changePasswordMsg','Tafadhali jaza sehemu zote.');
-return;
-}
-
-if(newPassword.length<8){
-say('changePasswordMsg','Nenosiri jipya lazima liwe na herufi 8 au zaidi.');
-return;
-}
-
-if(newPassword!==confirmPassword){
-say('changePasswordMsg','Nenosiri jipya na uthibitisho wake havifanani.');
-return;
-}
-
-if(currentPassword===newPassword){
-say('changePasswordMsg','Nenosiri jipya lazima liwe tofauti na la sasa.');
-return;
-}
-
-const btn=$('changePasswordBtn');
-btn.disabled=true;
-btn.textContent='Inabadilisha...';
-
-try{
-
-const {error:verifyError}=await db.auth.signInWithPassword({
-email:currentUser.email,
-password:currentPassword
-});
-
-if(verifyError){
-throw new Error('Nenosiri la sasa si sahihi.');
-}
-
-const {error:updateError}=await db.auth.updateUser({password:newPassword});
-if(updateError)throw updateError;
-
-$('currentPassword').value='';
-$('changeNewPassword').value='';
-$('changeConfirmPassword').value='';
-
-say('changePasswordMsg','Nenosiri limebadilishwa kikamilifu.');
-alert('Nenosiri lako limebadilishwa kikamilifu.');
-
-}catch(error){
-say('changePasswordMsg','Imeshindikana kubadilisha nenosiri: '+error.message);
-}finally{
-btn.disabled=false;
-btn.textContent='BADILISHA NENOSIRI';
-}
-};
-
-/* LOGIN */
-$('loginBtn').onclick=async()=>{
-
-if(!db){
-say('accountMsg','Supabase haijaunganishwa.');
-return;
-}
-
-const email=$('loginEmail').value.trim();
-const password=$('loginPassword').value;
-
-if(!email||!password){
-say('accountMsg','Tafadhali jaza email na nenosiri.');
-return;
-}
-
-const btn=$('loginBtn');
-btn.disabled=true;
-btn.innerHTML='<span class="spinner"></span>Inatafuta...';
-
-try{
-
-const {error}=await db.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error)throw error;
-say('accountMsg','Umeingia kikamilifu.');
-
-}catch(error){
-say('accountMsg','Imeshindikana kuingia: '+(error.message||'Jaribu tena.'));
-}finally{
-btn.disabled=false;
-btn.textContent='INGIA';
-}
-};
-
-/* LOGOUT */
-$('navLogoutBtn').onclick=async()=>{
-
-$('accountMenu').classList.add('hidden');
-
-if(db)await db.auth.signOut();
-
-showTab('market');
-};
-
-/* KUUZA TIKETI */
-$('listTicketBtn').onclick=async()=>{
-
-if(!db){
-say('sellMsg','Supabase haijaunganishwa.');
-return;
-}
-
-if(!currentUser){
-say('sellMsg','Ingia kwanza kwenye akaunti.');
-$('loginCard').classList.remove('hidden');
-$('signupCard').classList.add('hidden');
-showTab('account');
-return;
-}
-
-const from=$('ticketFrom').value;
-const to=$('ticketTo').value;
-const date=$('travelDate').value;
-const time=$('departureTime').value;
-const price=Number($('ticketPrice').value);
-
-if(!from||!to||from===to||!date||!time||!price||price<1){
-say('sellMsg','Chagua vituo tofauti, tarehe, muda wa safari na bei sahihi.');
-return;
-}
-
-if(isTicketExpired({travel_date:date,departure_time:time})){
-say('sellMsg','Huwezi kuweka tiketi yenye tarehe au muda ambao tayari umepita.');
-return;
-}
-
-const {error}=await db.from('tickets').insert({
-seller_id:currentUser.id,
-from_city:from,
-to_city:to,
-travel_date:date,
-departure_time:time||null,
-train_service:'SGR',
-seat_class:$('seatClass').value,
-price:price,
-notes:$('ticketNotes').value.trim(),
-status:'draft'
-});
-
-if(error){
-say('sellMsg','Tiketi haikuwasilishwa: '+error.message);
-}else{
-say('sellMsg','Tiketi imewasilishwa kwa ukaguzi wa Admin. Bado haijaonekana sokoni.');
-$('ticketPrice').value='';
-$('ticketNotes').value='';
-loadDashboard();
-}
-};
-
-$('searchBtn').onclick=loadTickets;
-$('refreshAdmin').onclick=loadAdmin;
-
-/* KUANZISHA MFUMO */
-async function start(){
-
-fillStations();
-
-const today=new Date();
-const localToday=today.getFullYear()+'-'+
-String(today.getMonth()+1).padStart(2,'0')+'-'+
-String(today.getDate()).padStart(2,'0');
-
-$('travelDate').min=localToday;
-
-if(!SUPABASE_URL.startsWith('https://')||SUPABASE_ANON_KEY.length<20){
-say('tickets','Weka Supabase URL na Publishable Key kwanza.');
-say('accountMsg','Supabase bado haijaunganishwa.');
-return;
-}
-
-db=window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_ANON_KEY
-);
-
-const {data}=await db.auth.getSession();
-currentUser=data.session?.user||null;
-
-if(currentUser){
-
-const {data:profile}=await db.from('profiles')
-.select('role')
-.eq('id',currentUser.id)
-.maybeSingle();
-
-currentRole=profile?.role||'user';
-}
-
-updateAuthUI();
-await loadTickets();
-
-db.auth.onAuthStateChange(async(event,session)=>{
-
-currentUser=session?.user||null;
-currentRole='user';
-
-if(event==='PASSWORD_RECOVERY'){
-
-$('signupCard').classList.add('hidden');
-$('loginCard').classList.add('hidden');
-$('resetCard').classList.remove('hidden');
-
-showTab('account');
-say('resetMsg','Weka nenosiri jipya.');
-}
-
-if(currentUser){
-
-const {data:profile}=await db.from('profiles')
-.select('role')
-.eq('id',currentUser.id)
-.maybeSingle();
-
-currentRole=profile?.role||'user';
-}
-
-updateAuthUI();
-
-if(event==='SIGNED_IN'){
-
-$('loginCard').classList.add('hidden');
-$('signupCard').classList.add('hidden');
-$('resetCard').classList.add('hidden');
-$('loginPassword').value='';
-
-showTab('market');
-}
-
-if(event==='SIGNED_OUT'){
-
-$('loginCard').classList.add('hidden');
-$('signupCard').classList.add('hidden');
-$('resetCard').classList.add('hidden');
-
-showTab('market');
-}
-
-if(document.visibilityState!=='hidden'){
-loadTickets();
-loadDashboard();
-}
-
-});
-
-}
-
-start();
-
-/* PWA - KUSAKINISHA APP */
-let deferredInstallPrompt=null;
-
-window.addEventListener('beforeinstallprompt',event=>{
-
-event.preventDefault();
-deferredInstallPrompt=event;
-
-const button=$('installAppBtn');
-if(button)button.classList.remove('hidden');
-
-});
-
-const installButton=document.createElement('button');
-installButton.id='installAppBtn';
-installButton.className='action secondary hidden';
-installButton.textContent='INSTALL TIKETITENA';
-
-document.querySelector('header').appendChild(installButton);
-
-installButton.addEventListener('click',async()=>{
-
-if(!deferredInstallPrompt){
-alert('Kwenye Chrome, fungua menyu ⋮ kisha chagua Install app au Add to Home screen.');
-return;
-}
-
-deferredInstallPrompt.prompt();
-await deferredInstallPrompt.userChoice;
-deferredInstallPrompt=null;
-installButton.classList.add('hidden');
-
-});
-
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-
-window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js')
-.catch(err=>console.log('Service worker:',err));
-});
-
-}
+initializeApp();
 
 </script>
 </body>
-  </html>
+</html>
