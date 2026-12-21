@@ -524,9 +524,239 @@ async function updateAccountView(){
  $("authCard").classList.toggle("hidden",loggedIn);
  $("profileCard").classList.toggle("hidden",!loggedIn);
  $("accountNav").textContent=loggedIn?"AKAUNTI":"INGIA";
- if(loggedIn)$("userEmail").textContent="Email: "+currentUser.email;
- await checkAdmin();
+
+ if(loggedIn){
+  $("userEmail").textContent="Email: "+currentUser.email;
+  await checkAdmin();
+  await loadAccountDashboard();
+ }else{
+  await checkAdmin();
+ }
 }
+
+function darDateParts(value){
+ const parts=new Intl.DateTimeFormat("en-CA",{
+  timeZone:"Africa/Dar_es_Salaam",
+  year:"numeric",month:"2-digit",day:"2-digit"
+ }).formatToParts(new Date(value));
+
+ const result={};
+ parts.forEach(part=>{
+  if(part.type!=="literal")result[part.type]=part.value;
+ });
+
+ return {
+  day:`${result.year}-${result.month}-${result.day}`,
+  month:`${result.year}-${result.month}`,
+  year:result.year
+ };
+}
+
+function completedOrder(order){
+ return order.status==="received"&&order.payment_status==="completed";
+}
+
+function accountHistoryCard(order,role){
+ const itemPrice=Number(order.amount||0);
+ const delivery=Number(order.delivery_fee||0);
+ const total=role==="buyer"?itemPrice+delivery:itemPrice;
+
+ return `<div class="account-history-item">
+  <b>Oda #${escapeHTML(String(order.id).slice(0,8))}</b>
+  <p class="muted">${new Date(order.created_at).toLocaleString("sw-TZ")}</p>
+  <p>Bei ya bidhaa: <b>${money(itemPrice)}</b></p>
+  <p>Ada ya delivery: <b>${money(delivery)}</b></p>
+  ${role==="buyer"
+   ?`<p class="price">Jumla uliyolipa: ${money(total)}</p>`
+   :`<p class="price">Mauzo ya bidhaa: ${money(itemPrice)}</p>`}
+ </div>`;
+}
+
+function updateAccountSummary(orders,role){
+ const nowParts=darDateParts(new Date());
+ const totals={day:0,month:0,year:0,all:0};
+
+ orders.filter(completedOrder).forEach(order=>{
+  const parts=darDateParts(order.created_at);
+
+  const amount=role==="seller"
+   ?Number(order.amount||0)
+   :Number(order.amount||0)+Number(order.delivery_fee||0);
+
+  totals.all+=amount;
+
+  if(parts.day===nowParts.day)totals.day+=amount;
+  if(parts.month===nowParts.month)totals.month+=amount;
+  if(parts.year===nowParts.year)totals.year+=amount;
+ });
+
+ const prefix=role==="seller"?"seller":"buyer";
+
+ $(prefix+"Today").textContent=money(totals.day);
+ $(prefix+"Month").textContent=money(totals.month);
+ $(prefix+"Year").textContent=money(totals.year);
+ $(prefix+"All").textContent=money(totals.all);
+}
+
+async function loadAccountDashboard(){
+ const salesBox=$("sellerSalesHistory");
+ const purchasesBox=$("buyerPurchaseHistory");
+
+ salesBox.innerHTML='<p class="muted">Inapakia historia ya mauzo...</p>';
+ purchasesBox.innerHTML='<p class="muted">Inapakia historia ya manunuzi...</p>';
+
+ const {data:orders,error}=await db.from("orders").select("*")
+  .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  salesBox.textContent="Imeshindikana kupakia historia: "+error.message;
+  purchasesBox.textContent="Imeshindikana kupakia historia: "+error.message;
+  return;
+ }
+
+ const all=orders||[];
+
+ const sales=all.filter(order=>
+  order.seller_id===currentUser.id&&completedOrder(order)
+ );
+
+ const purchases=all.filter(order=>
+  order.buyer_id===currentUser.id&&completedOrder(order)
+ );
+
+ updateAccountSummary(sales,"seller");
+ updateAccountSummary(purchases,"buyer");
+
+ salesBox.innerHTML=sales.length
+  ?sales.map(order=>accountHistoryCard(order,"seller")).join("")
+  :'<p class="empty">Bado hakuna mauzo yaliyokamilika.</p>';
+
+ purchasesBox.innerHTML=purchases.length
+  ?purchases.map(order=>accountHistoryCard(order,"buyer")).join("")
+  :'<p class="empty">Bado hakuna manunuzi yaliyokamilika.</p>';
+
+ const orderSelect=$("complaintOrder");
+
+ orderSelect.innerHTML='<option value="">Chagua oda</option>'+all.map(order=>{
+  const role=order.buyer_id===currentUser.id?"Mnunuzi":"Muuzaji";
+
+  return `<option value="${escapeHTML(order.id)}">
+   Oda #${escapeHTML(String(order.id).slice(0,8))} · ${role} · ${escapeHTML(order.status||"")}
+  </option>`;
+ }).join("");
+
+ const {data:profile}=await db.from("profiles")
+  .select("phone")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
+ if(profile&&profile.phone&&!$("reporterPhone").value){
+  $("reporterPhone").value=profile.phone;
+ }
+
+ await loadMyComplaints();
+}
+
+async function loadMyComplaints(){
+ const box=$("myComplaints");
+
+ const {data,error}=await db.from("disputes")
+  .select("*")
+  .eq("reporter_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Imeshindikana kupakia malalamiko: "+error.message;
+  return;
+ }
+
+ if(!data||!data.length){
+  box.innerHTML='<p class="empty">Bado hujawasilisha malalamiko.</p>';
+  return;
+ }
+
+ box.innerHTML=data.map(item=>`
+  <div class="account-history-item">
+   <b>Malalamiko #${escapeHTML(String(item.id).slice(0,8))}</b>
+   <p>Oda: ${escapeHTML(item.order_id||"-")}</p>
+   <p>Sababu: ${escapeHTML(item.reason)}</p>
+   <p>Hali: <b>${escapeHTML(item.status)}</b></p>
+   ${item.admin_notes?`<p>Majibu ya Admin: ${escapeHTML(item.admin_notes)}</p>`:""}
+   <p class="muted">${new Date(item.created_at).toLocaleString("sw-TZ")}</p>
+  </div>
+ `).join("");
+}
+
+$("complaintForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!requireLogin())return;
+
+ const orderId=$("complaintOrder").value;
+ const orderOption=$("complaintOrder").selectedOptions[0];
+ const button=$("submitComplaintBtn");
+ const msg=$("complaintMessage");
+
+ if(!orderId||!orderOption){
+  msg.textContent="Chagua oda inayohusika na malalamiko.";
+  msg.style.color="#c0392b";
+  return;
+ }
+
+ const reporterPhone=$("reporterPhone").value.trim();
+ const targetPhone=$("targetPhone").value.trim();
+ const reason=$("complaintReason").value;
+ const description=$("complaintDescription").value.trim();
+
+ if(!reporterPhone||!targetPhone||!reason||description.length<5){
+  msg.textContent="Jaza taarifa zote zinazohitajika.";
+  msg.style.color="#c0392b";
+  return;
+ }
+
+ button.disabled=true;
+ msg.textContent="Inawasilisha malalamiko...";
+
+ try{
+  const payload={
+   reporter_id:currentUser.id,
+   order_id:orderId,
+   target_type:"order",
+   target_id:orderId,
+   reason,
+   description,
+   status:"open",
+   reporter_phone:reporterPhone,
+   target_phone:targetPhone
+  };
+
+  const {error}=await db.from("disputes").insert(payload);
+  if(error)throw error;
+
+  msg.textContent="Malalamiko yamewasilishwa kwa mafanikio.";
+  msg.style.color="#16834a";
+
+  $("complaintForm").reset();
+
+  const {data:profile}=await db.from("profiles")
+   .select("phone")
+   .eq("id",currentUser.id)
+   .maybeSingle();
+
+  if(profile&&profile.phone){
+   $("reporterPhone").value=profile.phone;
+  }
+
+  await loadMyComplaints();
+
+ }catch(error){
+  msg.textContent="Imeshindikana kuwasilisha malalamiko: "+error.message;
+  msg.style.color="#c0392b";
+ }finally{
+  button.disabled=false;
+ }
+});
 
 async function uploadImage(file){
  if(!file)return null;
