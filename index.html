@@ -29,7 +29,28 @@
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--text)}
 header{background:var(--navy);color:white;padding:15px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
 .top{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-size:23px;font-weight:bold}.brand span{color:var(--orange)}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:clamp(34px,4vw,52px);
+ font-weight:900;
+ letter-spacing:-2px;
+ white-space:nowrap;
+ line-height:1;
+}
+.brand-icon{
+ width:65px;
+ height:65px;
+ flex-shrink:0;
+}
+.brand .soko{color:#fff}
+.brand .papo{color:#FFD400}
+@media(max-width:600px){
+ .brand{font-size:36px;gap:8px}
+ .brand-icon{width:48px;height:48px}
+}
+ 
 nav{display:flex;gap:7px;flex-wrap:wrap}
 nav button{background:transparent;color:white;border:1px solid #ffffff55;padding:9px 11px;border-radius:7px;font-weight:bold}
 nav button.active{background:var(--orange);border-color:var(--orange)}
