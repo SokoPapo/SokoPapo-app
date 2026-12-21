@@ -90,6 +90,37 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 .admin-table th{background:#f4f6fa;color:var(--navy)}
 .table-wrap{overflow-x:auto}
 .admin-section{margin-top:20px}
+
+.account-stat-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+ margin:12px 0;
+}
+.account-stat{
+ background:#f4f6fa;
+ border:1px solid var(--border);
+ padding:12px;
+ border-radius:8px;
+}
+.account-stat strong{
+ display:block;
+ font-size:18px;
+ color:var(--navy);
+ margin-top:6px;
+ overflow-wrap:anywhere;
+}
+.account-history-item{
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:11px;
+ margin:9px 0;
+ background:#fbfcfe;
+}
+@media(max-width:600px){
+ .account-stat-grid{grid-template-columns:1fr 1fr}
+}
+ 
 @media(max-width:600px){
  .top{align-items:flex-start;flex-direction:column}
  nav{width:100%}nav button{flex:1}
