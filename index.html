@@ -237,11 +237,80 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </div>
   <p class="muted" id="authMessage"></p>
  </div>
- <div class="card hidden" id="profileCard">
-  <h2>Akaunti yangu</h2><p id="userEmail"></p>
+<div class="card hidden" id="profileCard">
+  <h2>Akaunti yangu</h2>
+  <p id="userEmail"></p>
   <p class="muted">Unaweza kutumia akaunti hii kununua bidhaa au kutuma ofa kama muuzaji.</p>
+
+  <hr>
+  <h2>Muhtasari wa mauzo yangu</h2>
+  <div class="account-stat-grid">
+   <div class="account-stat">Mauzo leo<strong id="sellerToday">0 TZS</strong></div>
+   <div class="account-stat">Mauzo mwezi huu<strong id="sellerMonth">0 TZS</strong></div>
+   <div class="account-stat">Mauzo mwaka huu<strong id="sellerYear">0 TZS</strong></div>
+   <div class="account-stat">Mauzo yote<strong id="sellerAll">0 TZS</strong></div>
+  </div>
+  <p class="muted">Mauzo yanahesabiwa kwa bei ya bidhaa pekee. Ada za delivery zinaonyeshwa kando.</p>
+  <div id="sellerSalesHistory">Inapakia historia ya mauzo...</div>
+
+  <hr>
+  <h2>Muhtasari wa manunuzi yangu</h2>
+  <div class="account-stat-grid">
+   <div class="account-stat">Manunuzi leo<strong id="buyerToday">0 TZS</strong></div>
+   <div class="account-stat">Manunuzi mwezi huu<strong id="buyerMonth">0 TZS</strong></div>
+   <div class="account-stat">Manunuzi mwaka huu<strong id="buyerYear">0 TZS</strong></div>
+   <div class="account-stat">Manunuzi yote<strong id="buyerAll">0 TZS</strong></div>
+  </div>
+  <p class="muted">Jumla ya manunuzi inajumuisha bei ya bidhaa pamoja na ada ya delivery.</p>
+  <div id="buyerPurchaseHistory">Inapakia historia ya manunuzi...</div>
+
+  <hr>
+  <h2>Wasilisha malalamiko kuhusu oda</h2>
+  <p class="muted">Chagua oda husika. Malalamiko yatahusishwa na oda hiyo na kuonekana kwa Admin.</p>
+
+  <form id="complaintForm">
+   <label>Chagua oda *</label>
+   <select id="complaintOrder" required>
+    <option value="">Inapakia oda zako...</option>
+   </select>
+
+   <label>Namba yako ya simu *</label>
+   <input id="reporterPhone" type="tel" required placeholder="Mfano: 07XXXXXXXX">
+
+   <label>Namba ya simu ya mtu unayemlalamikia *</label>
+   <input id="targetPhone" type="tel" required placeholder="Weka namba ya mnunuzi au muuzaji">
+
+   <label>Sababu ya malalamiko *</label>
+   <select id="complaintReason" required>
+    <option value="">Chagua sababu</option>
+    <option>Bidhaa haijafika</option>
+    <option>Bidhaa haifanani na maelezo</option>
+    <option>Bidhaa imeharibika</option>
+    <option>Changamoto ya malipo</option>
+    <option>Changamoto ya delivery</option>
+    <option>Mawasiliano na mhusika</option>
+    <option>Nyingine</option>
+   </select>
+
+   <label>Eleza tatizo kwa kina *</label>
+   <textarea id="complaintDescription" required minlength="5"
+    placeholder="Eleza kilichotokea na hatua ulizojaribu kuchukua..."></textarea>
+
+   <div class="actions">
+    <button class="primary" id="submitComplaintBtn" type="submit">
+     WASILISHA MALALAMIKO
+    </button>
+   </div>
+  </form>
+
+  <p id="complaintMessage" class="muted"></p>
+
+  <h3>Malalamiko yangu</h3>
+  <div id="myComplaints">Inapakia malalamiko...</div>
+
+  <hr>
   <button class="danger" id="logoutBtn">TOKA KWENYE AKAUNTI</button>
- </div>
+</div>
 </section>
 
 <!-- ADMIN DASHBOARD -->
