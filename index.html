@@ -329,6 +329,52 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   </p>
 </div>
 
+<button class="secondary" id="complaintBtn" type="button">
+  MALALAMIKO
+</button>
+
+<div class="card hidden" id="complaintPanel">
+  <h3>Wasilisha Malalamiko</h3>
+  <p class="muted">Jaza taarifa za malalamiko yanayohusu oda yako.</p>
+
+  <form id="complaintForm">
+    <label>Namba ya simu ya mlalamikaji *</label>
+    <input id="reporterPhone" type="tel" required
+      placeholder="Mfano: 07XXXXXXXX">
+
+    <label>Namba ya simu ya mlalamikiwa *</label>
+    <input id="targetPhone" type="tel" required
+      placeholder="Mfano: 07XXXXXXXX">
+
+    <label>Chagua oda unayoilalamikia *</label>
+    <select id="complaintOrder" required>
+      <option value="">Inapakia oda zako...</option>
+    </select>
+
+    <label>Sababu ya malalamiko *</label>
+    <select id="complaintReason" required>
+      <option value="">Chagua sababu</option>
+      <option value="Bidhaa haijafikishwa">Bidhaa haijafikishwa</option>
+      <option value="Bidhaa si kama ilivyoelezwa">Bidhaa si kama ilivyoelezwa</option>
+      <option value="Muuzaji au mnunuzi hapatikani">Muuzaji au mnunuzi hapatikani</option>
+      <option value="Kutokubaliana kuhusu malipo">Kutokubaliana kuhusu malipo</option>
+      <option value="Tabia isiyofaa">Tabia isiyofaa</option>
+      <option value="Nyingine">Nyingine</option>
+    </select>
+
+    <label>Eleza malalamiko yako *</label>
+    <textarea id="complaintDescription" required
+      placeholder="Eleza kwa kina tatizo lililotokea..."></textarea>
+
+    <div class="actions">
+      <button class="primary" type="submit" id="submitComplaintBtn">
+        WASILISHA MALALAMIKO
+      </button>
+    </div>
+    <p class="muted" id="complaintMessage"></p>
+  </form>
+</div>
+  
 <button class="danger" id="logoutBtn">TOKA KWENYE AKAUNTI</button>
 
   
