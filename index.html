@@ -294,18 +294,38 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </button>
 
 <div class="card hidden" id="salesStatsPanel">
-  <h3>Takwimu za akaunti yako</h3>
+  <h3>Takwimu za Mauzo/Manunuzi</h3>
 
-  <p>Jumla ya mauzo yako:</p>
-  <p class="price" id="totalSales">Inasubiri...</p>
+  <div class="sales-stats-grid">
 
-  <hr>
+    <div class="sales-stats-item">
+      **Siku**
+      <strong>Mauzo: <span id="salesDay">0 TZS</span></strong>
+      <strong>Manunuzi: <span id="purchasesDay">0 TZS</span></strong>
+    </div>
 
-  <p>Jumla ya manunuzi yako:</p>
-  <p class="price" id="totalPurchases">Inasubiri...</p>
+    <div class="sales-stats-item">
+      **Wiki**
+      <strong>Mauzo: <span id="salesWeek">0 TZS</span></strong>
+      <strong>Manunuzi: <span id="purchasesWeek">0 TZS</span></strong>
+    </div>
+
+    <div class="sales-stats-item">
+      **Mwezi**
+      <strong>Mauzo: <span id="salesMonth">0 TZS</span></strong>
+      <strong>Manunuzi: <span id="purchasesMonth">0 TZS</span></strong>
+    </div>
+
+    <div class="sales-stats-item">
+      **Mwaka**
+      <strong>Mauzo: <span id="salesYear">0 TZS</span></strong>
+      <strong>Manunuzi: <span id="purchasesYear">0 TZS</span></strong>
+    </div>
+
+  </div>
 
   <p class="muted" id="salesStatsMessage">
-    Takwimu zinajumuisha oda zilizokamilika tangu ulipojiunga na SokoPapo.
+    Takwimu za oda zilizokamilika.
   </p>
 </div>
 
