@@ -264,8 +264,33 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
  </div>
  <div class="card hidden" id="profileCard">
   <h2>Akaunti yangu</h2><p id="userEmail"></p>
-  <p class="muted">Unaweza kutumia akaunti hii kununua bidhaa au kutuma ofa kama muuzaji.</p>
-  <button class="danger" id="logoutBtn">TOKA KWENYE AKAUNTI</button>
+  
+  
+<p class="muted">Unaweza kutumia akaunti hii kununua bidhaa au kutuma ofa kama muuzaji.</p>
+
+<button class="secondary" id="salesStatsBtn" type="button">
+  TAKWIMU YA MAUZO/MANUNUZI
+</button>
+
+<div class="card hidden" id="salesStatsPanel">
+  <h3>Takwimu za akaunti yako</h3>
+
+  <p>Jumla ya mauzo yako:</p>
+  <p class="price" id="totalSales">Inasubiri...</p>
+
+  <hr>
+
+  <p>Jumla ya manunuzi yako:</p>
+  <p class="price" id="totalPurchases">Inasubiri...</p>
+
+  <p class="muted" id="salesStatsMessage">
+    Takwimu zinajumuisha oda zilizokamilika tangu ulipojiunga na SokoPapo.
+  </p>
+</div>
+
+<button class="danger" id="logoutBtn">TOKA KWENYE AKAUNTI</button>
+
+  
  </div>
 </section>
 
