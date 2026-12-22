@@ -615,6 +615,73 @@ $("savePasswordBtn").addEventListener("click",async()=>{
  else{message("Password imebadilishwa.");$("resetArea").classList.add("hidden");}
 });
 
+$("changePasswordBtn").addEventListener("click",()=>{
+  if(!requireLogin())return;
+
+  const panel=$("changePasswordPanel");
+  panel.classList.toggle("hidden");
+
+  $("changePasswordMessage").textContent="";
+});
+
+$("changePasswordForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!requireLogin())return;
+
+  const currentPassword=$("currentAccountPassword").value;
+  const newPassword=$("accountNewPassword").value;
+  const confirmPassword=$("accountConfirmPassword").value;
+
+  const button=$("saveAccountPasswordBtn");
+  const msg=$("changePasswordMessage");
+
+  if(newPassword.length<6){
+    msg.textContent="Password mpya lazima iwe na angalau herufi 6.";
+    return;
+  }
+
+  if(newPassword!==confirmPassword){
+    msg.textContent="Password mpya hazifanani.";
+    return;
+  }
+
+  if(currentPassword===newPassword){
+    msg.textContent="Password mpya haiwezi kuwa sawa na password ya sasa.";
+    return;
+  }
+
+  button.disabled=true;
+  msg.textContent="Inahakiki password ya sasa...";
+
+  try{
+    const {error:loginError}=await db.auth.signInWithPassword({
+      email:currentUser.email,
+      password:currentPassword
+    });
+
+    if(loginError){
+      throw new Error("Password ya sasa si sahihi.");
+    }
+
+    msg.textContent="Inahifadhi password mpya...";
+
+    const {error}=await db.auth.updateUser({
+      password:newPassword
+    });
+
+    if(error)throw error;
+
+    msg.textContent="Hongera! Password yako imebadilishwa kikamilifu.";
+    $("changePasswordForm").reset();
+
+  }catch(error){
+    msg.textContent="Imeshindikana: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
+});
+ 
 $("logoutBtn").addEventListener("click",async()=>{
  const {error}=await db.auth.signOut();
  if(error){alert(error.message);return;}
