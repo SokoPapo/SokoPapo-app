@@ -1133,6 +1133,29 @@ async function loadOrders(){
   box.innerHTML=`
    <h3>Oda #${escapeHTML(order.id.slice(0,8))}</h3>
    <p><b>Jukumu lako:</b> ${isBuyer?"Mnunuzi":"Muuzaji"}</p>
+   <div class="contact-info">
+  <hr>
+  <h3>Mawasiliano ya ${isBuyer?"Muuzaji":"Mnunuzi"}</h3>
+  <p><b>Jina:</b> ${escapeHTML(contactName)}</p>
+  <p><b>Namba ya simu:</b> ${
+    contactPhone
+      ? escapeHTML(contactPhone)
+      : "Haijapatikana kwenye akaunti"
+  }</p>
+
+  ${phoneDigits?`
+    <div class="actions">
+      <a class="secondary" href="tel:${phoneDigits}">
+        PIGA SIMU
+      </a>
+      <a class="primary"
+         href="https://wa.me/${phoneDigits}?text=${encodeURIComponent("Habari, ninawasiliana kuhusu oda yangu ya SokoPapo.")}"
+         target="_blank" rel="noopener">
+        WHATSAPP
+      </a>
+    </div>
+  `:""}
+</div>
    <p><b>Bei ya bidhaa:</b> ${money(order.amount)}</p>
    <p><b>Delivery:</b> ${money(order.delivery_fee)}</p>
    <p class="price">Jumla: ${money(Number(order.amount)+Number(order.delivery_fee))}</p>
