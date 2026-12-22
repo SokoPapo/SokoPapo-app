@@ -1184,7 +1184,7 @@ async function loadOrders(){
    <p><b>Hali ya oda:</b> <span class="status">${escapeHTML(order.status)}</span></p>
    <p><b>Malipo:</b> <span class="status">${escapeHTML(order.payment_status)}</span></p>
    <hr><h3>Ufuatiliaji wa delivery</h3><div class="tracking"></div>
-   ${!isBuyer?`
+   ${!isBuyer&&order.payment_status!=="completed"?`
     <label>Sasisha hatua ya delivery</label>
     <select class="stageSelect">${deliveryStages.map(stage=>`<option value="${stage[0]}">${stage[1]}</option>`).join("")}</select>
     <label>Maelezo ya ziada (si lazima)</label><input class="stageNote" placeholder="Mfano: Atapigiwa simu akifika">
