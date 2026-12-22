@@ -710,7 +710,112 @@ document.addEventListener("click",async function(e){
   }
 });
  
+async function loadComplaintOrders(){
+  const select=$("complaintOrder");
+  select.innerHTML='<option value="">Inapakia oda...</option>';
 
+  const {data:orders,error}=await db
+    .from("orders")
+    .select("id,buyer_id,seller_id,status,amount")
+    .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    select.innerHTML='<option value="">Imeshindikana kupakia oda</option>';
+    $("complaintMessage").textContent=error.message;
+    return;
+  }
+
+  if(!orders||!orders.length){
+    select.innerHTML='<option value="">Huna oda za kulalamikia</option>';
+    return;
+  }
+
+  select.innerHTML='<option value="">Chagua oda</option>';
+
+  orders.forEach(order=>{
+    const role=order.buyer_id===currentUser.id?"Mnunuzi":"Muuzaji";
+    const option=document.createElement("option");
+    option.value=order.id;
+    option.textContent=
+      "Oda #"+order.id.slice(0,8)+
+      " | "+role+
+      " | "+order.status+
+      " | "+money(order.amount);
+
+    select.appendChild(option);
+  });
+}
+
+$("complaintBtn").addEventListener("click",async()=>{
+  if(!requireLogin())return;
+
+  const panel=$("complaintPanel");
+  const opening=panel.classList.contains("hidden");
+  panel.classList.toggle("hidden");
+
+  if(opening){
+    $("complaintMessage").textContent="";
+    await loadComplaintOrders();
+  }
+});
+
+$("complaintForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!requireLogin())return;
+
+  const button=$("submitComplaintBtn");
+  button.disabled=true;
+  $("complaintMessage").textContent="Inatuma malalamiko...";
+
+  try{
+    const orderId=$("complaintOrder").value;
+    const reporterPhone=$("reporterPhone").value.trim();
+    const targetPhone=$("targetPhone").value.trim();
+    const reason=$("complaintReason").value;
+    const description=$("complaintDescription").value.trim();
+
+    if(!orderId)throw new Error("Chagua oda unayoilalamikia.");
+
+    const {data:order,error:orderError}=await db
+      .from("orders")
+      .select("id,buyer_id,seller_id")
+      .eq("id",orderId)
+      .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id)
+      .maybeSingle();
+
+    if(orderError)throw orderError;
+    if(!order)throw new Error("Oda hiyo haijapatikana kwenye akaunti yako.");
+
+    const {error}=await db.from("disputes").insert({
+      reporter_id:currentUser.id,
+      order_id:order.id,
+      target_type:"order",
+      target_id:order.id,
+      reporter_phone:reporterPhone,
+      target_phone:targetPhone,
+      reason:reason,
+      description:description,
+      status:"open"
+    });
+
+    if(error)throw error;
+
+    $("complaintMessage").textContent=
+      "Malalamiko yako yamewasilishwa kikamilifu.";
+
+    $("complaintForm").reset();
+    await loadComplaintOrders();
+
+  }catch(error){
+    $("complaintMessage").textContent=
+      "Imeshindikana kuwasilisha malalamiko: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
+});
+ 
 async function uploadImage(file){
  if(!file)return null;
  if(!file.type.startsWith("image/"))throw new Error("Faili lazima liwe picha.");
