@@ -509,6 +509,64 @@ async function updateAccountView(){
  await checkAdmin();
 }
 
+
+/* TAKWIMU YA MAUZO NA MANUNUZI */
+
+async function loadSalesPurchaseStats(){
+  if(!currentUser)return;
+
+  $("totalSales").textContent="Inapakia...";
+  $("totalPurchases").textContent="Inapakia...";
+  $("salesStatsMessage").textContent="Tunakusanya taarifa za oda zako...";
+
+  try{
+    const {data:orders,error}=await db
+      .from("orders")
+      .select("amount,delivery_fee,status,payment_status,buyer_id,seller_id")
+      .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id);
+
+    if(error)throw error;
+
+    const completed=(orders||[]).filter(order=>
+      order.status==="received" &&
+      order.payment_status==="completed"
+    );
+
+    const sales=completed
+      .filter(order=>order.seller_id===currentUser.id)
+      .reduce((total,order)=>total+Number(order.amount||0),0);
+
+    const purchases=completed
+      .filter(order=>order.buyer_id===currentUser.id)
+      .reduce((total,order)=>
+        total+Number(order.amount||0)+Number(order.delivery_fee||0),0);
+
+    $("totalSales").textContent=money(sales);
+    $("totalPurchases").textContent=money(purchases);
+
+    $("salesStatsMessage").textContent=
+      "Takwimu zinajumuisha oda zote zilizokamilika tangu ulipojiunga na SokoPapo.";
+
+  }catch(error){
+    $("totalSales").textContent="Haijapatikana";
+    $("totalPurchases").textContent="Haijapatikana";
+    $("salesStatsMessage").textContent=
+      "Imeshindikana kupakia takwimu: "+error.message;
+  }
+}
+
+$("salesStatsBtn").addEventListener("click",async()=>{
+  const panel=$("salesStatsPanel");
+
+  const opening=panel.classList.contains("hidden");
+  panel.classList.toggle("hidden");
+
+  if(opening){
+    await loadSalesPurchaseStats();
+  }
+});
+ 
+
 async function uploadImage(file){
  if(!file)return null;
  if(!file.type.startsWith("image/"))throw new Error("Faili lazima liwe picha.");
