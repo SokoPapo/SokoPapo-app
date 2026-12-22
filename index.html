@@ -553,17 +553,38 @@ async function updateAccountView(){
 
 /* TAKWIMU YA MAUZO NA MANUNUZI */
 
+function statsDateKey(date){
+  const parts=new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Africa/Dar_es_Salaam",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  }).formatToParts(new Date(date));
+
+  const p={};
+  parts.forEach(x=>{
+    if(x.type!=="literal")p[x.type]=x.value;
+  });
+
+  return `${p.year}-${p.month}-${p.day}`;
+}
+
+function statsWeekKey(dateKey){
+  const date=new Date(dateKey+"T00:00:00Z");
+  const day=(date.getUTCDay()+6)%7;
+  date.setUTCDate(date.getUTCDate()-day);
+  return date.toISOString().slice(0,10);
+}
+
 async function loadSalesPurchaseStats(){
   if(!currentUser)return;
 
-  $("totalSales").textContent="Inapakia...";
-  $("totalPurchases").textContent="Inapakia...";
-  $("salesStatsMessage").textContent="Tunakusanya taarifa za oda zako...";
+  $("salesStatsMessage").textContent="Inapakia takwimu...";
 
   try{
     const {data:orders,error}=await db
       .from("orders")
-      .select("amount,delivery_fee,status,payment_status,buyer_id,seller_id")
+      .select("amount,delivery_fee,status,payment_status,buyer_id,seller_id,created_at")
       .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id);
 
     if(error)throw error;
@@ -573,24 +594,53 @@ async function loadSalesPurchaseStats(){
       order.payment_status==="completed"
     );
 
-    const sales=completed
-      .filter(order=>order.seller_id===currentUser.id)
-      .reduce((total,order)=>total+Number(order.amount||0),0);
+    const today=statsDateKey(new Date());
+    const week=statsWeekKey(today);
+    const month=today.slice(0,7);
+    const year=today.slice(0,4);
 
-    const purchases=completed
-      .filter(order=>order.buyer_id===currentUser.id)
-      .reduce((total,order)=>
-        total+Number(order.amount||0)+Number(order.delivery_fee||0),0);
+    const totals={
+      sales:{day:0,week:0,month:0,year:0},
+      purchases:{day:0,week:0,month:0,year:0}
+    };
 
-    $("totalSales").textContent=money(sales);
-    $("totalPurchases").textContent=money(purchases);
+    completed.forEach(order=>{
+      const date=statsDateKey(order.created_at);
+      const orderWeek=statsWeekKey(date);
+      const orderMonth=date.slice(0,7);
+      const orderYear=date.slice(0,4);
+
+      if(order.seller_id===currentUser.id){
+        const amount=Number(order.amount||0);
+
+        if(date===today)totals.sales.day+=amount;
+        if(orderWeek===week)totals.sales.week+=amount;
+        if(orderMonth===month)totals.sales.month+=amount;
+        if(orderYear===year)totals.sales.year+=amount;
+      }
+
+      if(order.buyer_id===currentUser.id){
+        const amount=Number(order.amount||0)+Number(order.delivery_fee||0);
+
+        if(date===today)totals.purchases.day+=amount;
+        if(orderWeek===week)totals.purchases.week+=amount;
+        if(orderMonth===month)totals.purchases.month+=amount;
+        if(orderYear===year)totals.purchases.year+=amount;
+      }
+    });
+
+    ["day","week","month","year"].forEach(period=>{
+      $("sales"+period.charAt(0).toUpperCase()+period.slice(1))
+        .textContent=money(totals.sales[period]);
+
+      $("purchases"+period.charAt(0).toUpperCase()+period.slice(1))
+        .textContent=money(totals.purchases[period]);
+    });
 
     $("salesStatsMessage").textContent=
-      "Takwimu zinajumuisha oda zote zilizokamilika tangu ulipojiunga na SokoPapo.";
+      "Takwimu za oda zilizokamilika. Wiki inaanza Jumatatu.";
 
   }catch(error){
-    $("totalSales").textContent="Haijapatikana";
-    $("totalPurchases").textContent="Haijapatikana";
     $("salesStatsMessage").textContent=
       "Imeshindikana kupakia takwimu: "+error.message;
   }
