@@ -1170,7 +1170,9 @@ async function loadAdminDashboard(){
    box.innerHTML=`
     <h3>Malalamiko #${escapeHTML(dispute.id.slice(0,8))}</h3>
     <p>Aliyeripoti: ${escapeHTML(dispute.reporter_id)}</p>
-    <p>Oda: ${escapeHTML(dispute.order_id||"-")}</p>
+<p>Simu ya mlalamikaji: ${escapeHTML(dispute.reporter_phone||"-")}</p>
+<p>Simu ya mlalamikiwa: ${escapeHTML(dispute.target_phone||"-")}</p>
+<p>Oda: ${escapeHTML(dispute.order_id||"-")}</p>
     <p>Aina: ${escapeHTML(dispute.target_type)}</p>
     <p>Sababu: ${escapeHTML(dispute.reason)}</p>
     <p>Maelezo: ${escapeHTML(dispute.description)}</p>
