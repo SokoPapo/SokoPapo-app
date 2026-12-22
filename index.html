@@ -374,6 +374,41 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
     <p class="muted" id="complaintMessage"></p>
   </form>
 </div>
+
+<button class="secondary" id="changePasswordBtn" type="button">
+  BADILI PASSWORD
+</button>
+
+<div class="card hidden" id="changePasswordPanel">
+  <h3>Badili Password</h3>
+
+  <form id="changePasswordForm">
+
+    <label>Password ya sasa *</label>
+    <input id="currentAccountPassword"
+      type="password" required
+      placeholder="Weka password yako ya sasa">
+
+    <label>Password mpya *</label>
+    <input id="accountNewPassword"
+      type="password" minlength="6" required
+      placeholder="Weka password mpya">
+
+    <label>Thibitisha password mpya *</label>
+    <input id="accountConfirmPassword"
+      type="password" minlength="6" required
+      placeholder="Rudia password mpya">
+
+    <div class="actions">
+      <button class="primary" type="submit"
+        id="saveAccountPasswordBtn">
+        HIFADHI PASSWORD
+      </button>
+    </div>
+
+    <p class="muted" id="changePasswordMessage"></p>
+  </form>
+</div>
   
 <button class="danger" id="logoutBtn">TOKA KWENYE AKAUNTI</button>
 
