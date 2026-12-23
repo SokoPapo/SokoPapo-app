@@ -1760,7 +1760,7 @@ $("ordersList").addEventListener("click",async event=>{
  try{
   const {error}=await db.rpc("buyer_confirm_received",{p_order_id:button.dataset.order});
   if(error)throw error;
-  alert("Umethibitisha kupokea bidhaa. Sasa muuzaji anaweza kuthibitisha kupokea malipo.");loadOrders();
+ alert("Hongera! Umethibitisha kupokea bidhaa. Oda imekamilika.");loadOrders();
  }catch(error){alert(error.message);button.disabled=false;}
 });
 
