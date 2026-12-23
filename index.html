@@ -1250,8 +1250,13 @@ function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
       </style>
     </head>
     <body>
-      <h1>SokoPapo</h1>
-      <p class="subtitle">TAARIFA ZA ODA</p>
+      
+<div class="brand">
+  <img src="./sokopapo-logo-512.png" alt="SokoPapo Logo">
+  <h1>SokoPapo</h1>
+</div>
+<p class="subtitle">TAARIFA ZA ODA</p>
+
 
       <div class="details">
         <p><b>Namba ya oda:</b> ${escapeHTML(order.id)}</p>
