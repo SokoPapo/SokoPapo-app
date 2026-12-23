@@ -1182,13 +1182,157 @@ const deliveryStages=[
  ["near_buyer","Imekaribia kufika"],["delivered","Imefikishwa"]
 ];
 
+
+function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
+  const printWindow=window.open("","_blank");
+  if(!printWindow){
+    alert("Ruhusu madirisha mapya (pop-ups) ili kupakua PDF.");
+    return;
+  }
+
+  const total=Number(order.amount||0)+Number(order.delivery_fee||0);
+
+  const deliveryHistory=(updates||[]).length
+    ? updates.map(update=>{
+        const stageName=deliveryStages.find(s=>s[0]===update.stage);
+        return `
+          <tr>
+            <td>${escapeHTML(stageName?stageName[1]:update.stage)}</td>
+            <td>${new Date(update.created_at).toLocaleString("sw-TZ")}</td>
+            <td>${escapeHTML(update.note||"-")}</td>
+          </tr>`;
+      }).join("")
+    : `<tr><td colspan="3">Bado hakuna taarifa za delivery.</td></tr>`;
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="sw">
+    <head>
+      <meta charset="UTF-8">
+      <title>Oda-${escapeHTML(order.id.slice(0,8))}-SokoPapo</title>
+      <style>
+        body{
+          font-family:Arial,sans-serif;
+          padding:30px;
+          color:#222;
+          line-height:1.5;
+        }
+        h1{color:#0A1F44;text-align:center}
+        h2{color:#0A1F44;margin-top:25px}
+        .subtitle{text-align:center;color:#666}
+        .details{
+          border:1px solid #ddd;
+          padding:15px;
+          border-radius:8px;
+          margin-top:20px;
+        }
+        table{
+          width:100%;
+          border-collapse:collapse;
+          margin-top:12px;
+        }
+        th,td{
+          border:1px solid #ddd;
+          padding:10px;
+          text-align:left;
+        }
+        th{background:#f0f2f5}
+        .total{font-size:19px;font-weight:bold;color:#0A1F44}
+        .footer{
+          margin-top:35px;
+          text-align:center;
+          color:#777;
+          font-size:12px;
+        }
+        @media print{
+          body{padding:10px}
+        }
+      </style>
+    </head>
+    <body>
+      <h1>SokoPapo</h1>
+      <p class="subtitle">TAARIFA ZA ODA</p>
+
+      <div class="details">
+        <p><b>Namba ya oda:</b> ${escapeHTML(order.id)}</p>
+        <p><b>Tarehe ya oda:</b> ${new Date(order.created_at).toLocaleString("sw-TZ")}</p>
+        <p><b>Jukumu lako:</b> ${isBuyer?"Mnunuzi":"Muuzaji"}</p>
+      </div>
+
+      <h2>Mawasiliano</h2>
+      <div class="details">
+        <p><b>${isBuyer?"Muuzaji":"Mnunuzi"}:</b> ${escapeHTML(contactName)}</p>
+        <p><b>Namba ya simu:</b> ${escapeHTML(contactPhone||"Haijapatikana")}</p>
+      </div>
+
+      <h2>Muhtasari wa malipo</h2>
+      <table>
+        <tr><th>Maelezo</th><th>Kiasi</th></tr>
+        <tr><td>Bei ya bidhaa</td><td>${escapeHTML(money(order.amount))}</td></tr>
+        <tr><td>Gharama ya delivery</td><td>${escapeHTML(money(order.delivery_fee))}</td></tr>
+        <tr><td class="total">Jumla</td><td class="total">${escapeHTML(money(total))}</td></tr>
+      </table>
+
+      <h2>Hali ya oda</h2>
+      <div class="details">
+        <p><b>Hali ya oda:</b> ${escapeHTML(order.status)}</p>
+        <p><b>Hali ya malipo:</b> ${escapeHTML(order.payment_status)}</p>
+      </div>
+
+      <h2>Historia ya delivery</h2>
+      <table>
+        <tr>
+          <th>Hatua</th>
+          <th>Tarehe na muda</th>
+          <th>Maelezo</th>
+        </tr>
+        ${deliveryHistory}
+      </table>
+
+      <div class="footer">
+        <p>Hii ni nakala ya taarifa za oda kutoka SokoPapo.</p>
+        <p>© SokoPapo</p>
+      </div>
+
+      <script>
+        window.onload=function(){
+          window.focus();
+          window.print();
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+}
+
 async function loadOrders(){
- const container=$("ordersList");container.innerHTML="Inapakia oda...";
- if(!currentUser){container.textContent="Ingia kwanza kuona oda zako.";return;}
- const {data:orders,error}=await db.from("orders").select("*").or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id).order("created_at",{ascending:false});
- if(error){container.textContent="Imeshindikana kupakia oda: "+error.message;return;}
- if(!orders||!orders.length){container.innerHTML='<div class="empty">Bado huna oda. Oda zitaonekana hapa baada ya mnunuzi kuchagua ofa.</div>';return;}
+ const container=$("ordersList");
+ container.innerHTML="Inapakia oda...";
+
+ if(!currentUser){
+  container.textContent="Ingia kwanza kuona oda zako.";
+  return;
+ }
+
+ const {data:orders,error}=await db.from("orders")
+  .select("*")
+  .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  container.textContent="Imeshindikana kupakia oda: "+error.message;
+  return;
+ }
+
+ if(!orders||!orders.length){
+  container.innerHTML='<div class="empty">Bado huna oda. Oda zitaonekana hapa baada ya mnunuzi kuchagua ofa.</div>';
+  return;
+ }
+
  container.innerHTML="";
+
  for(const order of orders){
   const isBuyer=order.buyer_id===currentUser.id;
 
@@ -1213,71 +1357,127 @@ async function loadOrders(){
     .select("*")
     .eq("order_id",order.id)
     .order("created_at",{ascending:true});
-  const box=document.createElement("div");box.className="card";
+
+  const box=document.createElement("div");
+  box.className="card";
+
   box.innerHTML=`
    <h3>Oda #${escapeHTML(order.id.slice(0,8))}</h3>
    <p><b>Jukumu lako:</b> ${isBuyer?"Mnunuzi":"Muuzaji"}</p>
-   <div class="contact-info">
-  <hr>
-  <h3>Mawasiliano ya ${isBuyer?"Muuzaji":"Mnunuzi"}</h3>
-  <p><b>Jina:</b> ${escapeHTML(contactName)}</p>
-  <p><b>Namba ya simu:</b> ${
-    contactPhone
-      ? escapeHTML(contactPhone)
-      : "Haijapatikana kwenye akaunti"
-  }</p>
 
-  ${phoneDigits?`
-    <div class="actions">
-      <a class="secondary" href="tel:${phoneDigits}">
-        PIGA SIMU
-      </a>
-      <a class="primary"
-         href="https://wa.me/${phoneDigits}?text=${encodeURIComponent("Habari, ninawasiliana kuhusu oda yangu ya SokoPapo.")}"
-         target="_blank" rel="noopener">
-        WHATSAPP
-      </a>
-    </div>
-  `:""}
-</div>
+   <div class="contact-info">
+    <hr>
+    <h3>Mawasiliano ya ${isBuyer?"Muuzaji":"Mnunuzi"}</h3>
+    <p><b>Jina:</b> ${escapeHTML(contactName)}</p>
+    <p><b>Namba ya simu:</b> ${
+      contactPhone
+        ? escapeHTML(contactPhone)
+        : "Haijapatikana kwenye akaunti"
+    }</p>
+
+    ${phoneDigits?`
+      <div class="actions">
+        <a class="secondary" href="tel:${phoneDigits}">
+          PIGA SIMU
+        </a>
+        <a class="primary"
+           href="https://wa.me/${phoneDigits}?text=${encodeURIComponent("Habari, ninawasiliana kuhusu oda yangu ya SokoPapo.")}"
+           target="_blank" rel="noopener">
+          WHATSAPP
+        </a>
+      </div>
+    `:""}
+   </div>
+
    <p><b>Bei ya bidhaa:</b> ${money(order.amount)}</p>
    <p><b>Delivery:</b> ${money(order.delivery_fee)}</p>
    <p class="price">Jumla: ${money(Number(order.amount)+Number(order.delivery_fee))}</p>
    <p><b>Hali ya oda:</b> <span class="status">${escapeHTML(order.status)}</span></p>
    <p><b>Malipo:</b> <span class="status">${escapeHTML(order.payment_status)}</span></p>
-   <hr><h3>Ufuatiliaji wa delivery</h3><div class="tracking"></div>
+
+   <button type="button" class="secondary downloadOrderPdf">
+     PAKUA ODA (PDF)
+   </button>
+
+   <hr>
+   <h3>Ufuatiliaji wa delivery</h3>
+   <div class="tracking"></div>
+
    ${!isBuyer&&order.payment_status!=="completed"?`
     <label>Sasisha hatua ya delivery</label>
     <select class="stageSelect">${deliveryStages.map(stage=>`<option value="${stage[0]}">${stage[1]}</option>`).join("")}</select>
-    <label>Maelezo ya ziada (si lazima)</label><input class="stageNote" placeholder="Mfano: Atapigiwa simu akifika">
-    <button class="secondary updateDelivery" data-order="${order.id}">SASISHA DELIVERY</button>`:""}
-   ${isBuyer&&order.status!=="received"&&order.status!=="cancelled"?`<button class="primary confirmReceived" data-order="${order.id}">NIMEPOKEA NA KUKAGUA BIDHAA</button>`:""}
-   ${!isBuyer&&order.payment_status==="buyer_confirmed"?`<button class="primary confirmPayment" data-order="${order.id}">THIBITISHA NIMEPOKEA MALIPO</button>`:""}
+    <label>Maelezo ya ziada (si lazima)</label>
+    <input class="stageNote" placeholder="Mfano: Atapigiwa simu akifika">
+    <button class="secondary updateDelivery" data-order="${order.id}">SASISHA DELIVERY</button>
+   `:""}
+
+   ${isBuyer&&order.status!=="received"&&order.status!=="cancelled"?`
+    <button class="primary confirmReceived" data-order="${order.id}">NIMEPOKEA NA KUKAGUA BIDHAA</button>
+   `:""}
+
+   ${!isBuyer&&order.payment_status==="buyer_confirmed"?`
+    <button class="primary confirmPayment" data-order="${order.id}">THIBITISHA NIMEPOKEA MALIPO</button>
+   `:""}
   `;
+
+  box.querySelector(".downloadOrderPdf").addEventListener("click",()=>{
+    downloadOrderPdf(order,contactName,contactPhone,updates,isBuyer);
+  });
+
   const tracking=box.querySelector(".tracking");
+
   if(updates&&updates.length){
    updates.forEach(update=>{
     const stageName=deliveryStages.find(s=>s[0]===update.stage);
     const item=document.createElement("p");
-    item.innerHTML=`<span class="tag">${escapeHTML(stageName?stageName[1]:update.stage)}</span><br><span class="muted">${new Date(update.created_at).toLocaleString("sw-TZ")}</span>${update.note?`<br>${escapeHTML(update.note)}`:""}`;
+
+    item.innerHTML=`
+      <span class="tag">${escapeHTML(stageName?stageName[1]:update.stage)}</span>
+      <br>
+      <span class="muted">${new Date(update.created_at).toLocaleString("sw-TZ")}</span>
+      ${update.note?`<br>${escapeHTML(update.note)}`:""}
+    `;
+
     tracking.appendChild(item);
    });
-  }else tracking.innerHTML='<p class="muted">Bado hakuna taarifa ya delivery. Muuzaji ataweka taarifa kadri usafirishaji unavyoendelea.</p>';
+  }else{
+   tracking.innerHTML='<p class="muted">Bado hakuna taarifa ya delivery. Muuzaji ataweka taarifa kadri usafirishaji unavyoendelea.</p>';
+  }
+
   container.appendChild(box);
  }
 }
 
 $("ordersList").addEventListener("click",async event=>{
- const button=event.target.closest(".updateDelivery");if(!button)return;
- const box=button.closest(".card"),stage=box.querySelector(".stageSelect").value,note=box.querySelector(".stageNote").value.trim();
+ const button=event.target.closest(".updateDelivery");
+ if(!button)return;
+
+ const box=button.closest(".card");
+ const stage=box.querySelector(".stageSelect").value;
+ const note=box.querySelector(".stageNote").value.trim();
+
  button.disabled=true;
+
  try{
-  const {error}=await db.from("delivery_updates").insert({order_id:button.dataset.order,seller_id:currentUser.id,stage,note:note||null});
+  const {error}=await db.from("delivery_updates").insert({
+    order_id:button.dataset.order,
+    seller_id:currentUser.id,
+    stage,
+    note:note||null
+  });
+
   if(error)throw error;
-  alert("Taarifa ya delivery imesasishwa.");loadOrders();
- }catch(error){alert("Imeshindikana kusasisha delivery: "+error.message);}
- finally{button.disabled=false;}
+
+  alert("Taarifa ya delivery imesasishwa.");
+  loadOrders();
+
+ }catch(error){
+  alert("Imeshindikana kusasisha delivery: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
 });
+
 
 $("ordersList").addEventListener("click",async event=>{
  const button=event.target.closest(".confirmReceived");if(!button)return;
