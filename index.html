@@ -1258,7 +1258,7 @@ async function loadRequests(){
    <p class="muted">Imewekwa: ${new Date(request.created_at).toLocaleString("sw-TZ")}</p>
    <hr><h3>Ofa za wauzaji (${offers?offers.length:0})</h3>
    <div class="offersArea"></div>
-   ${!ownRequest&&currentUser?`
+${!ownRequest&&currentUser&&!(offers||[]).some(offer=>offer.seller_id===currentUser.id)?`
     <button class="secondary offerToggle" type="button">TUMA OFA YAKO</button>
     <form class="offerForm hidden">
      <label>Maelezo ya bidhaa unayouza *</label><textarea name="description" required placeholder="Eleza bidhaa yako kwa kina..."></textarea>
