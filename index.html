@@ -1456,9 +1456,13 @@ async function loadOrders(){
    `:""}
   `;
 
-  box.querySelector(".downloadOrderPdf").addEventListener("click",()=>{
+  const downloadBtn=box.querySelector(".downloadOrderPdf");
+
+if(downloadBtn){
+  downloadBtn.addEventListener("click",()=>{
     downloadOrderPdf(order,contactName,contactPhone,updates,isBuyer);
   });
+}
 
   const tracking=box.querySelector(".tracking");
 
