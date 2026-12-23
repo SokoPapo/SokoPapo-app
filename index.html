@@ -1437,7 +1437,27 @@ async function loadOrders(){
 
    <hr>
    <h3>Ufuatiliaji wa delivery</h3>
-   <div class="tracking"></div>
+<div class="tracking"></div>
+
+<div class="live-delivery">
+  ${!isBuyer&&order.status!=="received"&&order.status!=="cancelled"&&order.payment_status!=="completed"?`
+    <button type="button" class="primary startLiveTracking">
+      ANZA KUSHIRIKI GPS
+    </button>
+    <button type="button" class="secondary stopLiveTracking" style="display:none">
+      SIMAMISHA GPS
+    </button>
+    <p class="gpsMessage muted"></p>
+  `:""}
+
+  ${isBuyer&&order.status!=="received"&&order.status!=="cancelled"?`
+    <button type="button" class="secondary showLiveMap">
+      ANGALIA ENEO LA MSafirishaji
+    </button>
+  `:""}
+
+  <div class="liveMap" style="display:none;width:100%;height:300px;margin-top:12px;border-radius:10px"></div>
+</div>
 
    ${!isBuyer&&order.payment_status!=="completed"?`
     <label>Sasisha hatua ya delivery</label>
