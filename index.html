@@ -640,6 +640,34 @@ async function startLiveGps(orderId, messageElement, startButton, stopButton){
   liveGpsWatches[orderId]=watchId;
 }
 
+
+async function stopLiveGps(orderId, messageElement, startButton, stopButton){
+  if(liveGpsWatches[orderId]!==undefined){
+    navigator.geolocation.clearWatch(liveGpsWatches[orderId]);
+    delete liveGpsWatches[orderId];
+  }
+
+  const {error}=await db.from("delivery_locations")
+    .update({
+      is_sharing:false,
+      updated_at:new Date().toISOString()
+    })
+    .eq("order_id",orderId)
+    .eq("seller_id",currentUser.id);
+
+  if(error){
+    messageElement.textContent="Imeshindikana kusimamisha GPS: "+error.message;
+    return;
+  }
+
+  delete lastGpsSent[orderId];
+
+  messageElement.textContent="Ushirikishaji wa GPS umesimamishwa.";
+  startButton.style.display="inline-block";
+  stopButton.style.display="none";
+}
+
+ 
 function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g,char=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
