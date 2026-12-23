@@ -1682,6 +1682,19 @@ async function loadOrders(){
   }
 
   
+  const showMapBtn=box.querySelector(".showLiveMap");
+  const liveMapElement=box.querySelector(".liveMap");
+
+  if(showMapBtn){
+    showMapBtn.addEventListener("click",()=>{
+      showLiveDeliveryMap(
+        order.id,
+        liveMapElement
+      );
+    });
+  }
+
+  
   const downloadBtn=box.querySelector(".downloadOrderPdf");
 
 if(downloadBtn){
