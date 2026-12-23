@@ -579,6 +579,67 @@ const lastGpsSent = {};
 
 const $ = id => document.getElementById(id);
 
+async function startLiveGps(orderId, messageElement, startButton, stopButton){
+  if(!navigator.geolocation){
+    messageElement.textContent="Simu au kivinjari hiki hakiruhusu GPS.";
+    return;
+  }
+
+  if(!window.isSecureContext){
+    messageElement.textContent="GPS inahitaji ukurasa salama wa HTTPS.";
+    return;
+  }
+
+  if(liveGpsWatches[orderId]!==undefined){
+    messageElement.textContent="GPS tayari inashirikiwa.";
+    return;
+  }
+
+  messageElement.textContent="Inatafuta eneo lako...";
+
+  const watchId=navigator.geolocation.watchPosition(
+    async position=>{
+      const now=Date.now();
+
+      if(lastGpsSent[orderId] && now-lastGpsSent[orderId]<15000){
+        return;
+      }
+
+      lastGpsSent[orderId]=now;
+
+      const {latitude,longitude}=position.coords;
+
+      const {error}=await db.from("delivery_locations").upsert({
+        order_id:orderId,
+        seller_id:currentUser.id,
+        latitude,
+        longitude,
+        is_sharing:true,
+        updated_at:new Date().toISOString()
+      },{onConflict:"order_id"});
+
+      if(error){
+        messageElement.textContent="Imeshindikana kutuma GPS: "+error.message;
+        return;
+      }
+
+      messageElement.textContent="GPS inashirikiwa. Eneo linasasishwa.";
+      startButton.style.display="none";
+      stopButton.style.display="inline-block";
+    },
+    error=>{
+      messageElement.textContent="GPS haijapatikana: "+error.message;
+    },
+    {
+      enableHighAccuracy:true,
+      maximumAge:10000,
+      timeout:20000
+    }
+  );
+
+  liveGpsWatches[orderId]=watchId;
+}
+
 function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g,char=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
