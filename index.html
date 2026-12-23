@@ -995,6 +995,27 @@ $("complaintForm").addEventListener("submit",async event=>{
     button.disabled=false;
   }
 });
+
+
+/* MENYU YA MAELEKEZO YA KUTUMIA SOKOPAPO */
+
+document.addEventListener("click", function(e){
+
+  if(e.target && e.target.closest("#howToUseBtn")){
+
+    const panel = $("howToUsePanel");
+
+    if(!panel){
+      alert("Sehemu ya maelekezo haijapatikana.");
+      return;
+    }
+
+    panel.classList.toggle("hidden");
+
+  }
+
+});
+
  
 async function uploadImage(file){
  if(!file)return null;
