@@ -1429,9 +1429,11 @@ async function loadOrders(){
    <p><b>Hali ya oda:</b> <span class="status">${escapeHTML(order.status)}</span></p>
    <p><b>Malipo:</b> <span class="status">${escapeHTML(order.payment_status)}</span></p>
 
-   <button type="button" class="secondary downloadOrderPdf">
-     PAKUA ODA (PDF)
-   </button>
+   ${order.status==="received"&&order.payment_status==="completed"?`
+  <button type="button" class="secondary downloadOrderPdf">
+    PAKUA ODA (PDF)
+  </button>
+`:""}
 
    <hr>
    <h3>Ufuatiliaji wa delivery</h3>
