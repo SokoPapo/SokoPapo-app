@@ -576,7 +576,9 @@ let isAdminUser = false;
 
 const liveGpsWatches = {};
 const lastGpsSent = {};
-
+const liveDeliveryMaps = {};
+const liveMapChannels = {};
+ 
 const $ = id => document.getElementById(id);
 
 async function startLiveGps(orderId, messageElement, startButton, stopButton){
