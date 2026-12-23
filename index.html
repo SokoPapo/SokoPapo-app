@@ -1734,6 +1734,37 @@ $("ordersList").addEventListener("click",async event=>{
 });
 
 
+$("ordersList").addEventListener("click",async event=>{
+ const button=event.target.closest(".updateDelivery");
+ if(!button)return;
+
+ const box=button.closest(".card");
+ const stage=box.querySelector(".stageSelect").value;
+ const note=box.querySelector(".stageNote").value.trim();
+
+ button.disabled=true;
+
+ try{
+  const {error}=await db.from("delivery_updates").insert({
+    order_id:button.dataset.order,
+    seller_id:currentUser.id,
+    stage,
+    note:note||null
+  });
+
+  if(error)throw error;
+
+  alert("Taarifa ya delivery imesasishwa.");
+  await loadOrders();
+
+ }catch(error){
+  alert("Imeshindikana kusasisha delivery: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
+});
+ 
+
 /* ADMIN DASHBOARD */
 function renderAdminTable(containerId,rows,columns){
  const container=$(containerId);
