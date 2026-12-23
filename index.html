@@ -1519,6 +1519,8 @@ function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
 
   printWindow.document.close();
 }
+ 
+
 async function loadOrders(){
  const container=$("ordersList");
  container.innerHTML="Inapakia oda...";
@@ -1608,34 +1610,34 @@ async function loadOrders(){
    <p><b>Malipo:</b> <span class="status">${escapeHTML(order.payment_status)}</span></p>
 
    ${order.status==="received"&&order.payment_status==="completed"?`
-  <button type="button" class="secondary downloadOrderPdf">
-    PAKUA ODA (PDF)
-  </button>
-`:""}
+    <button type="button" class="secondary downloadOrderPdf">
+      PAKUA ODA (PDF)
+    </button>
+   `:""}
 
    <hr>
    <h3>Ufuatiliaji wa delivery</h3>
-<div class="tracking"></div>
+   <div class="tracking"></div>
 
-<div class="live-delivery">
-  ${!isBuyer&&order.status!=="received"&&order.status!=="cancelled"&&order.payment_status!=="completed"?`
-    <button type="button" class="primary startLiveTracking">
-      ANZA KUSHIRIKI GPS
-    </button>
-    <button type="button" class="secondary stopLiveTracking" style="display:none">
-      SIMAMISHA GPS
-    </button>
-    <p class="gpsMessage muted"></p>
-  `:""}
+   <div class="live-delivery">
+    ${!isBuyer&&order.status!=="received"&&order.status!=="cancelled"&&order.payment_status!=="completed"?`
+      <button type="button" class="primary startLiveTracking">
+        ANZA KUSHIRIKI GPS
+      </button>
+      <button type="button" class="secondary stopLiveTracking" style="display:none">
+        SIMAMISHA GPS
+      </button>
+      <p class="gpsMessage muted"></p>
+    `:""}
 
-  ${isBuyer&&order.status!=="received"&&order.status!=="cancelled"?`
-    <button type="button" class="secondary showLiveMap">
-      ANGALIA ENEO LA MSafirishaji
-    </button>
-  `:""}
+    ${isBuyer&&order.status!=="received"&&order.status!=="cancelled"?`
+      <button type="button" class="secondary showLiveMap">
+        ANGALIA ENEO LA MSAFIRISHAJI
+      </button>
+    `:""}
 
-  <div class="liveMap" style="display:none;width:100%;height:300px;margin-top:12px;border-radius:10px"></div>
-</div>
+    <div class="liveMap" style="display:none;width:100%;height:300px;margin-top:12px;border-radius:10px"></div>
+   </div>
 
    ${!isBuyer&&order.payment_status!=="completed"?`
     <label>Sasisha hatua ya delivery</label>
@@ -1648,6 +1650,22 @@ async function loadOrders(){
    ${isBuyer&&order.status!=="received"&&order.status!=="cancelled"?`
     <button class="primary confirmReceived" data-order="${order.id}">NIMEPOKEA NA KUKAGUA BIDHAA</button>
    `:""}
+  `;
+
+  const startGpsBtn=box.querySelector(".startLiveTracking");
+  const stopGpsBtn=box.querySelector(".stopLiveTracking");
+  const gpsMessage=box.querySelector(".gpsMessage");
+
+  if(startGpsBtn){
+    startGpsBtn.addEventListener("click",()=>{
+      startLiveGps(
+        order.id,
+        gpsMessage,
+        startGpsBtn,
+        stopGpsBtn
+      );
+    });
+  }
 
   if(stopGpsBtn){
     stopGpsBtn.addEventListener("click",()=>{
@@ -1660,7 +1678,6 @@ async function loadOrders(){
     });
   }
 
-  
   const showMapBtn=box.querySelector(".showLiveMap");
   const liveMapElement=box.querySelector(".liveMap");
 
@@ -1673,14 +1690,13 @@ async function loadOrders(){
     });
   }
 
-  
   const downloadBtn=box.querySelector(".downloadOrderPdf");
 
-if(downloadBtn){
-  downloadBtn.addEventListener("click",()=>{
-    downloadOrderPdf(order,contactName,contactPhone,updates,isBuyer);
-  });
-}
+  if(downloadBtn){
+    downloadBtn.addEventListener("click",()=>{
+      downloadOrderPdf(order,contactName,contactPhone,updates,isBuyer);
+    });
+  }
 
   const tracking=box.querySelector(".tracking");
 
@@ -1705,37 +1721,6 @@ if(downloadBtn){
   container.appendChild(box);
  }
 }
-
-$("ordersList").addEventListener("click",async event=>{
- const button=event.target.closest(".updateDelivery");
- if(!button)return;
-
- const box=button.closest(".card");
- const stage=box.querySelector(".stageSelect").value;
- const note=box.querySelector(".stageNote").value.trim();
-
- button.disabled=true;
-
- try{
-  const {error}=await db.from("delivery_updates").insert({
-    order_id:button.dataset.order,
-    seller_id:currentUser.id,
-    stage,
-    note:note||null
-  });
-
-  if(error)throw error;
-
-  alert("Taarifa ya delivery imesasishwa.");
-  loadOrders();
-
- }catch(error){
-  alert("Imeshindikana kusasisha delivery: "+error.message);
- }finally{
-  button.disabled=false;
- }
-});
-
 
 $("ordersList").addEventListener("click",async event=>{
  const button=event.target.closest(".confirmReceived");if(!button)return;
