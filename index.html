@@ -1067,7 +1067,25 @@ async function loadRequests(){
  for(const request of requests){
   const {data:offers}=await db.from("seller_offers").select("*").eq("request_id",request.id).eq("status","active").order("created_at",{ascending:false});
   const ownRequest=currentUser&&request.buyer_id===currentUser.id;
-  const requestImage=request.image_path?imageURL(request.image_path):"";
+
+let myOffer=null;
+
+if(currentUser&&!ownRequest){
+  const {data,error:myOfferError}=await db
+    .from("seller_offers")
+    .select("id")
+    .eq("request_id",request.id)
+    .eq("seller_id",currentUser.id)
+    .limit(1);
+
+  if(myOfferError){
+    console.error("Imeshindikana kuangalia ofa yako:",myOfferError);
+  }else{
+    myOffer=data&&data.length?data[0]:null;
+  }
+}
+
+const requestImage=request.image_path?imageURL(request.image_path):"";
   const card=document.createElement("div");card.className="card";
   card.innerHTML=`
    <h3>${escapeHTML(request.title)}</h3>
