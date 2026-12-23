@@ -573,6 +573,10 @@ const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let currentUser = null;
 let authMode = "login";
 let isAdminUser = false;
+
+const liveGpsWatches = {};
+const lastGpsSent = {};
+
 const $ = id => document.getElementById(id);
 
 function escapeHTML(value){
