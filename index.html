@@ -1649,11 +1649,6 @@ async function loadOrders(){
     <button class="primary confirmReceived" data-order="${order.id}">NIMEPOKEA NA KUKAGUA BIDHAA</button>
    `:""}
 
-   ${!isBuyer&&order.payment_status==="buyer_confirmed"?`
-    <button class="primary confirmPayment" data-order="${order.id}">THIBITISHA NIMEPOKEA MALIPO</button>
-   `:""}
-  `;
-
 
   const startGpsBtn=box.querySelector(".startLiveTracking");
   const stopGpsBtn=box.querySelector(".stopLiveTracking");
@@ -1769,16 +1764,6 @@ $("ordersList").addEventListener("click",async event=>{
  }catch(error){alert(error.message);button.disabled=false;}
 });
 
-$("ordersList").addEventListener("click",async event=>{
- const button=event.target.closest(".confirmPayment");if(!button)return;
- if(!confirm("Thibitisha kuwa umepokea malipo kutoka kwa mnunuzi?"))return;
- button.disabled=true;
- try{
-  const {error}=await db.rpc("seller_confirm_payment",{p_order_id:button.dataset.order});
-  if(error)throw error;
-  alert("Malipo yamethibitishwa na oda imekamilika.");loadOrders();
- }catch(error){alert(error.message);button.disabled=false;}
-});
 
 /* ADMIN DASHBOARD */
 function renderAdminTable(containerId,rows,columns){
