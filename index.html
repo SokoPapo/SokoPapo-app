@@ -1577,6 +1577,34 @@ async function loadOrders(){
    `:""}
   `;
 
+
+  const startGpsBtn=box.querySelector(".startLiveTracking");
+  const stopGpsBtn=box.querySelector(".stopLiveTracking");
+  const gpsMessage=box.querySelector(".gpsMessage");
+
+  if(startGpsBtn){
+    startGpsBtn.addEventListener("click",()=>{
+      startLiveGps(
+        order.id,
+        gpsMessage,
+        startGpsBtn,
+        stopGpsBtn
+      );
+    });
+  }
+
+  if(stopGpsBtn){
+    stopGpsBtn.addEventListener("click",()=>{
+      stopLiveGps(
+        order.id,
+        gpsMessage,
+        startGpsBtn,
+        stopGpsBtn
+      );
+    });
+  }
+
+  
   const downloadBtn=box.querySelector(".downloadOrderPdf");
 
 if(downloadBtn){
