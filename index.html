@@ -1326,7 +1326,12 @@ $("requestsList").addEventListener("submit",async event=>{
   };
   const {error}=await db.from("seller_offers").insert(payload);
   if(error)throw error;
-  alert("OFA yako imetumwa kwa mnunuzi.");loadRequests();
+
+  alert("OFA yako imetumwa kwa mnunuzi.");
+form.closest(".card").querySelector(".offerToggle")?.remove();
+form.remove();
+await loadRequests();
+  
  }catch(error){alert("Imeshindikana kutuma ofa: "+error.message);}
  finally{submit.disabled=false;}
 });
