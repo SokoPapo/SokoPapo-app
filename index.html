@@ -670,6 +670,81 @@ async function stopLiveGps(orderId, messageElement, startButton, stopButton){
 }
 
  
+async function showLiveDeliveryMap(orderId,mapElement){
+  mapElement.style.display="block";
+
+  if(liveDeliveryMaps[orderId]){
+    setTimeout(()=>liveDeliveryMaps[orderId].invalidateSize(),200);
+    return;
+  }
+
+  if(!window.L){
+    mapElement.textContent="Ramani haijapakia. Tafadhali jaribu tena.";
+    return;
+  }
+
+  mapElement.innerHTML="Inatafuta eneo la msafirishaji...";
+
+  const {data:location,error}=await db
+    .from("delivery_locations")
+    .select("*")
+    .eq("order_id",orderId)
+    .eq("is_sharing",true)
+    .maybeSingle();
+
+  if(error){
+    mapElement.textContent="Imeshindikana kupata eneo: "+error.message;
+    return;
+  }
+
+  if(!location){
+    mapElement.textContent="Msafirishaji bado hajaanza kushiriki GPS.";
+    return;
+  }
+
+  mapElement.innerHTML="";
+
+  const map=L.map(mapElement).setView(
+    [location.latitude,location.longitude],15
+  );
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  const marker=L.marker([
+    location.latitude,location.longitude
+  ]).addTo(map).bindPopup("Eneo la msafirishaji").openPopup();
+
+  liveDeliveryMaps[orderId]=map;
+
+  liveMapChannels[orderId]=db
+    .channel("delivery-location-"+orderId)
+    .on("postgres_changes",{
+      event:"UPDATE",
+      schema:"public",
+      table:"delivery_locations",
+      filter:"order_id=eq."+orderId
+    },payload=>{
+      const updated=payload.new;
+
+      if(!updated.is_sharing){
+        mapElement.textContent="Msafirishaji amesimamisha kushiriki GPS.";
+        return;
+      }
+
+      marker.setLatLng([
+        updated.latitude,updated.longitude
+      ]);
+
+      map.panTo([
+        updated.latitude,updated.longitude
+      ]);
+    })
+    .subscribe();
+}
+
+ 
 function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g,char=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
