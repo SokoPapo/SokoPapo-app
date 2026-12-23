@@ -1183,8 +1183,10 @@ const deliveryStages=[
 ];
 
 
+
 function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
   const printWindow=window.open("","_blank");
+
   if(!printWindow){
     alert("Ruhusu madirisha mapya (pop-ups) ili kupakua PDF.");
     return;
@@ -1210,6 +1212,7 @@ function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
     <head>
       <meta charset="UTF-8">
       <title>Oda-${escapeHTML(order.id.slice(0,8))}-SokoPapo</title>
+
       <style>
         body{
           font-family:Arial,sans-serif;
@@ -1217,40 +1220,124 @@ function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
           color:#222;
           line-height:1.5;
         }
-        h1{color:#0A1F44;text-align:center}
-        h2{color:#0A1F44;margin-top:25px}
-        .subtitle{text-align:center;color:#666}
+
+        .brand{
+          text-align:center;
+          margin-bottom:12px;
+        }
+
+        .brand-mark{
+          width:46px;
+          height:46px;
+          display:block;
+          margin:0 auto 4px;
+        }
+
+        .brand h1{
+          color:#0A1F44;
+          font-size:22px;
+          margin:0;
+        }
+
+        h2{
+          color:#0A1F44;
+          margin-top:25px;
+        }
+
+        .subtitle{
+          text-align:center;
+          color:#666;
+        }
+
         .details{
           border:1px solid #ddd;
           padding:15px;
           border-radius:8px;
           margin-top:20px;
         }
+
         table{
           width:100%;
           border-collapse:collapse;
           margin-top:12px;
         }
+
         th,td{
           border:1px solid #ddd;
           padding:10px;
           text-align:left;
         }
-        th{background:#f0f2f5}
-        .total{font-size:19px;font-weight:bold;color:#0A1F44}
+
+        th{
+          background:#f0f2f5;
+        }
+
+        .total{
+          font-size:19px;
+          font-weight:bold;
+          color:#0A1F44;
+        }
+
         .footer{
           margin-top:35px;
           text-align:center;
           color:#777;
           font-size:12px;
         }
+
         @media print{
-          body{padding:10px}
+          body{
+            padding:10px;
+          }
         }
       </style>
     </head>
+
     <body>
-      <h1>SokoPapo</h1>
+
+      <div class="brand">
+        <svg class="brand-mark"
+             viewBox="0 0 100 100"
+             xmlns="http://www.w3.org/2000/svg">
+
+          <rect width="100" height="100" rx="18" fill="#0A1F44"/>
+
+          <g fill="#FF6B00">
+            <rect x="5" y="35" width="23" height="5" rx="2.5"/>
+            <rect x="9" y="45" width="27" height="5" rx="2.5"/>
+            <rect x="17" y="55" width="20" height="5" rx="2.5"/>
+          </g>
+
+          <path d="M32 19 L42 19 L52 59 Q53 64 59 64 L79 64 L91 31 L83 31"
+                fill="none"
+                stroke="#FFFFFF"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+          <circle cx="59" cy="75" r="5" fill="#FFFFFF"/>
+          <circle cx="78" cy="75" r="5" fill="#FFFFFF"/>
+
+          <path d="M58 30 Q58 17 70 17 Q82 17 82 30"
+                fill="none"
+                stroke="#FFB000"
+                stroke-width="4"/>
+
+          <rect x="56" y="29" width="29" height="29" rx="5"
+                fill="#FFB000"/>
+
+          <path d="M66 35 L74 49 L77 43 L83 46 L85 42 L79 39 L84 35 Z"
+                fill="#FFFFFF"/>
+
+          <path d="M19 86 Q50 77 82 86"
+                fill="none"
+                stroke="#FFB000"
+                stroke-width="2.5"/>
+        </svg>
+
+        <h1>SokoPapo</h1>
+      </div>
+
       <p class="subtitle">TAARIFA ZA ODA</p>
 
       <div class="details">
@@ -1260,26 +1347,42 @@ function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
       </div>
 
       <h2>Mawasiliano</h2>
+
       <div class="details">
         <p><b>${isBuyer?"Muuzaji":"Mnunuzi"}:</b> ${escapeHTML(contactName)}</p>
         <p><b>Namba ya simu:</b> ${escapeHTML(contactPhone||"Haijapatikana")}</p>
       </div>
 
       <h2>Muhtasari wa malipo</h2>
+
       <table>
-        <tr><th>Maelezo</th><th>Kiasi</th></tr>
-        <tr><td>Bei ya bidhaa</td><td>${escapeHTML(money(order.amount))}</td></tr>
-        <tr><td>Gharama ya delivery</td><td>${escapeHTML(money(order.delivery_fee))}</td></tr>
-        <tr><td class="total">Jumla</td><td class="total">${escapeHTML(money(total))}</td></tr>
+        <tr>
+          <th>Maelezo</th>
+          <th>Kiasi</th>
+        </tr>
+        <tr>
+          <td>Bei ya bidhaa</td>
+          <td>${escapeHTML(money(order.amount))}</td>
+        </tr>
+        <tr>
+          <td>Gharama ya delivery</td>
+          <td>${escapeHTML(money(order.delivery_fee))}</td>
+        </tr>
+        <tr>
+          <td class="total">Jumla</td>
+          <td class="total">${escapeHTML(money(total))}</td>
+        </tr>
       </table>
 
       <h2>Hali ya oda</h2>
+
       <div class="details">
         <p><b>Hali ya oda:</b> ${escapeHTML(order.status)}</p>
         <p><b>Hali ya malipo:</b> ${escapeHTML(order.payment_status)}</p>
       </div>
 
       <h2>Historia ya delivery</h2>
+
       <table>
         <tr>
           <th>Hatua</th>
@@ -1300,125 +1403,13 @@ function downloadOrderPdf(order, contactName, contactPhone, updates, isBuyer){
           window.print();
         };
       <\/script>
+
     </body>
     </html>
   `);
 
   printWindow.document.close();
 }
-
-async function loadOrders(){
- const container=$("ordersList");
- container.innerHTML="Inapakia oda...";
-
- if(!currentUser){
-  container.textContent="Ingia kwanza kuona oda zako.";
-  return;
- }
-
- const {data:orders,error}=await db.from("orders")
-  .select("*")
-  .or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id)
-  .order("created_at",{ascending:false});
-
- if(error){
-  container.textContent="Imeshindikana kupakia oda: "+error.message;
-  return;
- }
-
- if(!orders||!orders.length){
-  container.innerHTML='<div class="empty">Bado huna oda. Oda zitaonekana hapa baada ya mnunuzi kuchagua ofa.</div>';
-  return;
- }
-
- container.innerHTML="";
-
- for(const order of orders){
-  const isBuyer=order.buyer_id===currentUser.id;
-
-  const {data:contactRows,error:contactError}=await db.rpc(
-    "get_order_contact",
-    {p_order_id:order.id}
-  );
-
-  const contact=contactError?null:(contactRows?.[0]||null);
-  const contactName=contact?.contact_name||"Haijapatikana";
-  const contactPhone=contact?.contact_phone||"";
-
-  let phoneDigits=String(contactPhone).replace(/\D/g,"");
-
-  if(phoneDigits.startsWith("0")){
-    phoneDigits="255"+phoneDigits.slice(1);
-  }else if(phoneDigits.length===9){
-    phoneDigits="255"+phoneDigits;
-  }
-
-  const {data:updates}=await db.from("delivery_updates")
-    .select("*")
-    .eq("order_id",order.id)
-    .order("created_at",{ascending:true});
-
-  const box=document.createElement("div");
-  box.className="card";
-
-  box.innerHTML=`
-   <h3>Oda #${escapeHTML(order.id.slice(0,8))}</h3>
-   <p><b>Jukumu lako:</b> ${isBuyer?"Mnunuzi":"Muuzaji"}</p>
-
-   <div class="contact-info">
-    <hr>
-    <h3>Mawasiliano ya ${isBuyer?"Muuzaji":"Mnunuzi"}</h3>
-    <p><b>Jina:</b> ${escapeHTML(contactName)}</p>
-    <p><b>Namba ya simu:</b> ${
-      contactPhone
-        ? escapeHTML(contactPhone)
-        : "Haijapatikana kwenye akaunti"
-    }</p>
-
-    ${phoneDigits?`
-      <div class="actions">
-        <a class="secondary" href="tel:${phoneDigits}">
-          PIGA SIMU
-        </a>
-        <a class="primary"
-           href="https://wa.me/${phoneDigits}?text=${encodeURIComponent("Habari, ninawasiliana kuhusu oda yangu ya SokoPapo.")}"
-           target="_blank" rel="noopener">
-          WHATSAPP
-        </a>
-      </div>
-    `:""}
-   </div>
-
-   <p><b>Bei ya bidhaa:</b> ${money(order.amount)}</p>
-   <p><b>Delivery:</b> ${money(order.delivery_fee)}</p>
-   <p class="price">Jumla: ${money(Number(order.amount)+Number(order.delivery_fee))}</p>
-   <p><b>Hali ya oda:</b> <span class="status">${escapeHTML(order.status)}</span></p>
-   <p><b>Malipo:</b> <span class="status">${escapeHTML(order.payment_status)}</span></p>
-
-   <button type="button" class="secondary downloadOrderPdf">
-     PAKUA ODA (PDF)
-   </button>
-
-   <hr>
-   <h3>Ufuatiliaji wa delivery</h3>
-   <div class="tracking"></div>
-
-   ${!isBuyer&&order.payment_status!=="completed"?`
-    <label>Sasisha hatua ya delivery</label>
-    <select class="stageSelect">${deliveryStages.map(stage=>`<option value="${stage[0]}">${stage[1]}</option>`).join("")}</select>
-    <label>Maelezo ya ziada (si lazima)</label>
-    <input class="stageNote" placeholder="Mfano: Atapigiwa simu akifika">
-    <button class="secondary updateDelivery" data-order="${order.id}">SASISHA DELIVERY</button>
-   `:""}
-
-   ${isBuyer&&order.status!=="received"&&order.status!=="cancelled"?`
-    <button class="primary confirmReceived" data-order="${order.id}">NIMEPOKEA NA KUKAGUA BIDHAA</button>
-   `:""}
-
-   ${!isBuyer&&order.payment_status==="buyer_confirmed"?`
-    <button class="primary confirmPayment" data-order="${order.id}">THIBITISHA NIMEPOKEA MALIPO</button>
-   `:""}
-  `;
 
   box.querySelector(".downloadOrderPdf").addEventListener("click",()=>{
     downloadOrderPdf(order,contactName,contactPhone,updates,isBuyer);
