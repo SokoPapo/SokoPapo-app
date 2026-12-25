@@ -2399,6 +2399,36 @@ $("notificationsBtn").addEventListener("click",async()=>{
 $("closeNotificationsBtn").addEventListener("click",()=>{
  $("notificationsPanel").classList.add("hidden");
 });
+
+/* SUPABASE REALTIME - TAARIFA MPYA */
+
+let notificationChannel = null;
+
+function subscribeToNotifications(){
+
+ if(!currentUser)return;
+
+ if(notificationChannel){
+  db.removeChannel(notificationChannel);
+  notificationChannel=null;
+ }
+
+ notificationChannel=db
+  .channel("notifications-"+currentUser.id)
+  .on(
+   "postgres_changes",
+   {
+    event:"INSERT",
+    schema:"public",
+    table:"notifications",
+    filter:"user_id=eq."+currentUser.id
+   },
+   async()=>{
+    await loadNotifications();
+   }
+  )
+  .subscribe();
+}
  
 initializeApp();
 </script>
