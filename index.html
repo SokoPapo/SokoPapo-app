@@ -996,6 +996,50 @@ $("changePasswordForm").addEventListener("submit",async event=>{
     button.disabled=false;
   }
 });
+
+$("feedbackBtn").addEventListener("click",()=>{
+  if(!requireLogin())return;
+
+  $("feedbackPanel").classList.toggle("hidden");
+});
+
+$("feedbackForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!requireLogin())return;
+
+  const button=$("submitFeedbackBtn");
+  const rating=$("feedbackRating").value;
+  const message=$("feedbackMessage").value.trim();
+
+  if(!rating || !message){
+    alert("Tafadhali jaza sehemu zote.");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="INATUMA...";
+
+  try{
+    const {error}=await db.from("app_feedback").insert({
+      user_id:currentUser.id,
+      rating:rating,
+      message:message
+    });
+
+    if(error)throw error;
+
+    alert("Asante! Mrejesho wako umetumwa kikamilifu.");
+    $("feedbackForm").reset();
+    $("feedbackPanel").classList.add("hidden");
+
+  }catch(error){
+    alert("Imeshindikana kutuma mrejesho: "+error.message);
+  }finally{
+    button.disabled=false;
+    button.textContent="TUMA MREJESHO";
+  }
+});
  
 $("logoutBtn").addEventListener("click",async()=>{
  const {error}=await db.auth.signOut();
