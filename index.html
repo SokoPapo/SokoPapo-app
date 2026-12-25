@@ -2286,10 +2286,14 @@ async function initializeApp(){
 
 db.auth.onAuthStateChange((event,session)=>{
  currentUser=session?session.user:null;
+
  setTimeout(async()=>{
   await updateAccountView();
+  await loadNotifications();
+
   if(event==="PASSWORD_RECOVERY"){
-   $("resetArea").classList.remove("hidden");showPage("account");
+   $("resetArea").classList.remove("hidden");
+   showPage("account");
   }
  },0);
 });
