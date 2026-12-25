@@ -2276,8 +2276,9 @@ $("adminDisputes").addEventListener("click",async event=>{
 async function initializeApp(){
  const {data,error}=await db.auth.getSession();
  if(error)console.error(error);
- currentUser=data.session?data.session.user:null;
- await updateAccountView();
+currentUser=data.session?data.session.user:null;
+await updateAccountView();
+await loadNotifications();
  const params=new URLSearchParams(window.location.search);
  if(window.location.hash.includes("type=recovery")||params.get("type")==="recovery"){
   $("resetArea").classList.remove("hidden");showPage("account");
