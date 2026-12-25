@@ -2376,6 +2376,24 @@ async function loadNotifications(){
 
  });
 }
+
+/* KUFUNGUA NA KUFUNGA TAARIFA */
+
+$("notificationsBtn").addEventListener("click",async()=>{
+
+ const panel=$("notificationsPanel");
+
+ panel.classList.toggle("hidden");
+
+ if(!panel.classList.contains("hidden")){
+  await loadNotifications();
+ }
+
+});
+
+$("closeNotificationsBtn").addEventListener("click",()=>{
+ $("notificationsPanel").classList.add("hidden");
+});
  
 initializeApp();
 </script>
