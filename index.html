@@ -2294,6 +2294,89 @@ db.auth.onAuthStateChange((event,session)=>{
  },0);
 });
 
+/* MFUMO WA TAARIFA (NOTIFICATIONS) */
+
+async function loadNotifications(){
+
+ const count=$("notificationCount");
+ const list=$("notificationsList");
+
+ if(!currentUser){
+  count.classList.add("hidden");
+  count.textContent="0";
+  list.innerHTML="<p>Ingia kwanza kuona taarifa zako.</p>";
+  return;
+ }
+
+ const {data:notifications,error}=await db
+  .from("notifications")
+  .select("*")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false})
+  .limit(30);
+
+ if(error){
+  console.error("Notifications error:",error.message);
+  list.innerHTML="<p>Imeshindikana kupakia taarifa.</p>";
+  return;
+ }
+
+ const unread=notifications.filter(n=>!n.is_read).length;
+
+ count.textContent=unread>99?"99+":unread;
+ count.classList.toggle("hidden",unread===0);
+
+ if(notifications.length===0){
+  list.innerHTML="<p style='padding:15px'>Huna taarifa mpya.</p>";
+  return;
+ }
+
+ list.innerHTML="";
+
+ notifications.forEach(notification=>{
+
+  const item=document.createElement("div");
+  item.className="notification-item"+(notification.is_read?"":" unread");
+
+  const title=document.createElement("strong");
+  title.textContent=notification.title;
+
+  const message=document.createElement("p");
+  message.textContent=notification.message;
+
+  const date=document.createElement("small");
+  date.textContent=new Date(notification.created_at).toLocaleString("sw-TZ");
+
+  item.append(title,message,date);
+
+  item.addEventListener("click",async()=>{
+
+   if(!notification.is_read){
+
+    const {error}=await db
+     .from("notifications")
+     .update({
+      is_read:true,
+      read_at:new Date().toISOString()
+     })
+     .eq("id",notification.id)
+     .eq("user_id",currentUser.id);
+
+    if(error){
+     alert("Imeshindikana kuweka taarifa kuwa imesomwa.");
+     return;
+    }
+   }
+
+   await loadNotifications();
+
+  });
+
+  list.appendChild(item);
+
+ });
+}
+ 
 initializeApp();
 </script>
 
