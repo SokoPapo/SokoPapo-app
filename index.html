@@ -1970,6 +1970,7 @@ async function loadAdminDashboard(){
    db.from("delivery_updates").select("*").order("created_at",{ascending:false}),
    db.from("disputes").select("*").order("created_at",{ascending:false}),
    db.from("admin_activity_log").select("*").order("created_at",{ascending:false}),
+   db.from("app_feedback").select("*").order("created_at",{ascending:false}),
    db.from("user_account_status").select("*")
   ]);
   const names=["watumiaji","mahitaji","ofa","oda","delivery updates","malalamiko","kumbukumbu za Admin","hali za akaunti"];
