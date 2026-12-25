@@ -2286,11 +2286,17 @@ await loadNotifications();
 }
 
 db.auth.onAuthStateChange((event,session)=>{
- currentUser=session?session.user:null;
+currentUser=session?session.user:null;
 
- setTimeout(async()=>{
+if(notificationChannel){
+ db.removeChannel(notificationChannel);
+ notificationChannel=null;
+}
+
+setTimeout(async()=>{
   await updateAccountView();
   await loadNotifications();
+  subscribeToNotifications();
 
   if(event==="PASSWORD_RECOVERY"){
    $("resetArea").classList.remove("hidden");
