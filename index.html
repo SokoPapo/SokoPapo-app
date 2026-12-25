@@ -135,6 +135,84 @@ header{background:var(--navy);color:white;padding:15px;position:sticky;top:0;z-i
   font-size:11px;
   font-weight:bold;
 }
+
+
+/* Kisanduku cha taarifa */
+.notifications-panel{
+  position:absolute;
+  top:75px;
+  right:15px;
+  width:350px;
+  max-width:calc(100vw - 30px);
+  max-height:450px;
+  overflow-y:auto;
+  background:white;
+  color:#222;
+  border:1px solid #ddd;
+  border-radius:12px;
+  box-shadow:0 8px 25px #0002;
+  z-index:9999;
+}
+
+.notifications-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px;
+  border-bottom:1px solid #eee;
+}
+
+.notifications-header h3{
+  margin:0;
+  font-size:17px;
+  color:var(--navy);
+}
+
+.notifications-header button{
+  background:transparent;
+  border:none;
+  font-size:25px;
+  color:#555;
+  cursor:pointer;
+}
+
+.notification-item{
+  padding:13px 15px;
+  border-bottom:1px solid #eee;
+  cursor:pointer;
+}
+
+.notification-item:hover{
+  background:#f5f7fa;
+}
+
+.notification-item.unread{
+  background:#fff5eb;
+  border-left:4px solid var(--orange);
+}
+
+.notification-item p{
+  margin:5px 0;
+  font-size:13px;
+  color:#555;
+}
+
+.notification-item small{
+  color:#888;
+  font-size:11px;
+}
+
+@media(max-width:600px){
+  .notifications-panel{
+    position:fixed;
+    top:75px;
+    right:10px;
+    width:calc(100vw - 20px);
+    max-width:none;
+  }
+}
+
+ 
 @media(max-width:600px){
  .brand{font-size:36px;gap:8px}
  .brand-icon{width:48px;height:48px}
