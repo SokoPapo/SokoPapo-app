@@ -1959,7 +1959,7 @@ function renderAdminTable(containerId,rows,columns){
 
 async function loadAdminDashboard(){
  if(!currentUser||!isAdminUser)return;
- const targets=["adminUsers","adminRequests","adminOffers","adminOrders","adminDelivery","adminDisputes","adminLogs"];
+ const targets=["adminUsers","adminRequests","adminOffers","adminOrders","adminDelivery","adminDisputes","adminLogs","adminFeedback"];
  targets.forEach(id=>$(id).textContent="Inapakia...");
  try{
   const results=await Promise.all([
