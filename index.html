@@ -522,6 +522,38 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
   💬 MREJESHO – FEEDBACK
 </button>
 
+<div class="card hidden" id="feedbackPanel">
+  <h3>MREJESHO WA MTUMIAJI</h3>
+
+  <form id="feedbackForm">
+
+    <label>Unauonaje mfumo wa SokoPapo?</label>
+    <select id="feedbackRating" required>
+      <option value="">Chagua tathmini</option>
+      <option value="Nzuri sana">Nzuri sana</option>
+      <option value="Wastani">Wastani</option>
+      <option value="Ina changamoto">Una changamoto</option>
+    </select>
+
+    <label>Andika mrejesho wako</label>
+    <textarea
+      id="feedbackMessage"
+      rows="5"
+      placeholder="Andika maoni, ushauri au changamoto unayokutana nayo..."
+      required></textarea>
+
+    <button type="submit" class="primary" id="submitFeedbackBtn">
+      TUMA MREJESHO
+    </button>
+
+  </form>
+
+  <p>
+    Unaweza pia kuwasiliana nasi kupitia:
+    <a href="mailto:sokopapo@gmail.com">sokopapo@gmail.com</a>
+  </p>
+</div>
+ 
 <button class="danger" id="logoutBtn">TOKA KWENYE AKAUNTI</button>
 
 
