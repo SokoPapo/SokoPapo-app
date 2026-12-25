@@ -2075,6 +2075,12 @@ async function loadAdminDashboard(){
    {label:"Maelezo",render:r=>JSON.stringify(r.details||{})},
    {label:"Tarehe",render:r=>new Date(r.created_at).toLocaleString("sw-TZ")}
   ]);
+    renderAdminTable("adminFeedback",feedback,[
+   {label:"Mtumiaji ID",key:"user_id"},
+   {label:"Tathmini",key:"rating"},
+   {label:"Maoni",key:"message"},
+   {label:"Tarehe",render:r=>new Date(r.created_at).toLocaleString("sw-TZ")}
+  ]);
  }catch(error){
   targets.forEach(id=>$(id).textContent="Hitilafu: "+error.message);
   $("adminOverview").textContent=error.message;
