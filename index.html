@@ -1973,7 +1973,7 @@ async function loadAdminDashboard(){
    db.from("app_feedback").select("*").order("created_at",{ascending:false}),
    db.from("user_account_status").select("*")
   ]);
-  const names=["watumiaji","mahitaji","ofa","oda","delivery updates","malalamiko","kumbukumbu za Admin","hali za akaunti"];
+ const names=["watumiaji","mahitaji","ofa","oda","delivery updates","malalamiko","kumbukumbu za Admin","maoni ya watumiaji","hali za akaunti"];
   for(let i=0;i<results.length;i++){
    if(results[i].error)throw new Error("Imeshindikana kupakia "+names[i]+": "+results[i].error.message);
   }
