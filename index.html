@@ -1985,7 +1985,7 @@ async function loadAdminDashboard(){
   $("statOrders").textContent=orders.length;
   $("statDelivery").textContent=delivery.length;
   $("statDisputes").textContent=disputes.length;
-  $("statOpenDisputes").textContent=disputes.filter(d=>d.status==="open").length;
+  $("statFeedback").textContent=feedback.length;
   $("statSuspended").textContent=suspended.length;
   $("adminOverview").textContent=`Watumiaji ${profiles.length}; mahitaji ${requests.length}; ofa ${offers.length}; oda ${orders.length}; malalamiko ${disputes.length}.`;
 
