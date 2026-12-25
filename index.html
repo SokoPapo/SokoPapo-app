@@ -1977,7 +1977,7 @@ async function loadAdminDashboard(){
   for(let i=0;i<results.length;i++){
    if(results[i].error)throw new Error("Imeshindikana kupakia "+names[i]+": "+results[i].error.message);
   }
-  const [profiles,requests,offers,orders,delivery,disputes,logs,accountStatuses]=results.map(r=>r.data||[]);
+  const [profiles,requests,offers,orders,delivery,disputes,logs,feedback,accountStatuses]=results.map(r=>r.data||[]);
   const suspended=accountStatuses.filter(s=>s.is_suspended);
   $("statUsers").textContent=profiles.length;
   $("statRequests").textContent=requests.length;
