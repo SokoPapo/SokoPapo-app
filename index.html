@@ -508,6 +508,47 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
  </div>
 </section>
 
+<section id="advertisePage" class="hidden">
+  <div class="card">
+    <h2>Weka Tangazo Lako</h2>
+
+    <p class="muted">
+      Pakia picha au video fupi ya bidhaa au huduma yako.
+      Tangazo litaonekana kwa saa 24 kisha litafutwa moja kwa moja.
+    </p>
+
+    <form id="advertisementForm">
+
+      <label for="advertisementFile">
+        Chagua picha au video
+      </label>
+
+      <input
+        type="file"
+        id="advertisementFile"
+        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+        required
+      >
+
+      <p class="muted">
+        Picha: JPG, PNG au WebP (kiwango cha juu 5 MB).
+        Video: MP4 au WebM (kiwango cha juu 20 MB na sekunde 15).
+      </p>
+
+      <button
+        type="submit"
+        class="primary"
+        id="submitAdvertisementBtn"
+      >
+        PAKIA TANGAZO
+      </button>
+
+      <p id="advertisementMessage" class="muted"></p>
+
+    </form>
+  </div>
+</section>
+ 
 <section id="ordersPage" class="hidden">
  <div class="card"><h2>Oda zangu</h2><div id="ordersList">Inapakia oda...</div></div>
 </section>
