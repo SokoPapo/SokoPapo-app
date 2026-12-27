@@ -1677,7 +1677,49 @@ async function loadRequests(){
    seconds=15;
 
    const ad=activeAds[currentIndex];
+descriptionArea.innerHTML="";
 
+if(ad.description){
+
+ const descriptionText=document.createElement("span");
+ descriptionText.textContent=ad.description;
+ descriptionText.style.whiteSpace="pre-wrap";
+
+ const moreButton=document.createElement("button");
+ moreButton.type="button";
+ moreButton.textContent="Zaidi";
+ moreButton.className="lightbtn";
+ moreButton.style.marginLeft="6px";
+
+ let expanded=false;
+
+ descriptionArea.appendChild(descriptionText);
+ descriptionArea.appendChild(moreButton);
+
+ moreButton.addEventListener("click",()=>{
+
+  expanded=!expanded;
+
+  if(expanded){
+   descriptionText.style.display="block";
+   descriptionText.style.maxHeight="none";
+   moreButton.textContent="Punguza";
+  }else{
+   descriptionText.style.display="-webkit-box";
+   descriptionText.style.webkitLineClamp="1";
+   descriptionText.style.webkitBoxOrient="vertical";
+   descriptionText.style.overflow="hidden";
+   moreButton.textContent="Zaidi";
+  }
+
+ });
+
+ descriptionText.style.display="-webkit-box";
+ descriptionText.style.webkitLineClamp="1";
+ descriptionText.style.webkitBoxOrient="vertical";
+ descriptionText.style.overflow="hidden";
+
+}
    mediaArea.innerHTML="";
    dotsArea.innerHTML="";
 
