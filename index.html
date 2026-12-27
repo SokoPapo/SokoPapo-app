@@ -1100,7 +1100,7 @@ if(page==="admin" && !isAdminUser){
 document.querySelectorAll("nav button").forEach(button=>{
  button.addEventListener("click",()=>{
   const page=button.dataset.page;
-  if((page==="request"||page==="orders")&&!requireLogin())return;
+  if((page==="request"||page==="orders"||page==="advertise")&&!requireLogin())return;
   if(page==="admin"&&!isAdminUser){alert("Huruhusiwi kufungua sehemu ya Admin.");return;}
   showPage(page);
  });
