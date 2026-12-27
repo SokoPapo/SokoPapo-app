@@ -2939,9 +2939,9 @@ $("advertisementForm").addEventListener("submit",async event=>{
   if(!isImage){
    duration=await getVideoDuration(file);
 
-   if(!Number.isFinite(duration)||duration<=0||duration>15){
-    throw new Error("Video lazima iwe na muda usiozidi sekunde 15.");
-   }
+if(!Number.isFinite(duration)||duration<=0){
+ throw new Error("Imeshindikana kusoma muda wa video.");
+}
   }
 
   const extensions={
