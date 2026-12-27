@@ -2802,90 +2802,170 @@ function getVideoDuration(file){
 
 async function trimVideoTo15Seconds(file){
 
- return new Promise((resolve,reject)=>{
+ return new Promise(async(resolve,reject)=>{
 
   const video=document.createElement("video");
   const url=URL.createObjectURL(file);
 
+  const AudioContextClass=
+   window.AudioContext||window.webkitAudioContext;
+
+  let audioContext=null;
+  let timer=null;
+  let recorder=null;
+  let capturedStream=null;
+
+  function cleanup(){
+
+   clearTimeout(timer);
+
+   if(capturedStream){
+    capturedStream.getTracks().forEach(track=>track.stop());
+   }
+
+   if(audioContext){
+    audioContext.close().catch(()=>{});
+   }
+
+   URL.revokeObjectURL(url);
+  }
+
+  function fail(message){
+
+   cleanup();
+   reject(new Error(message));
+
+  }
+
   video.preload="auto";
-  video.muted=true;
+  video.playsInline=true;
 
   video.onloadedmetadata=async()=>{
 
    try{
 
-    const canvas=document.createElement("canvas");
-    canvas.width=video.videoWidth;
-    canvas.height=video.videoHeight;
+    if(!video.captureStream){
+     throw new Error(
+      "Kivinjari hiki hakiwezi kuchakata video."
+     );
+    }
 
-    const stream=canvas.captureStream(30);
+    if(!window.MediaRecorder||!AudioContextClass){
+     throw new Error(
+      "Kivinjari hiki hakitumii uchakataji wa video."
+     );
+    }
 
-    const recorder=new MediaRecorder(stream,{
-     mimeType:"video/webm"
+    const duration=Math.min(video.duration,15);
+
+    if(!Number.isFinite(duration)||duration<=0){
+     throw new Error("Muda wa video haujasomeka.");
+    }
+
+    audioContext=new AudioContextClass();
+
+    const source=audioContext.createMediaElementSource(video);
+
+    const audioDestination=
+     audioContext.createMediaStreamDestination();
+
+    source.connect(audioDestination);
+
+    await audioContext.resume();
+
+    const videoStream=video.captureStream();
+
+    const tracks=[
+     ...videoStream.getVideoTracks(),
+     ...audioDestination.stream.getAudioTracks()
+    ];
+
+    capturedStream=new MediaStream(tracks);
+
+    const mimeTypes=[
+     "video/webm;codecs=vp9,opus",
+     "video/webm;codecs=vp8,opus",
+     "video/webm"
+    ];
+
+    const mimeType=mimeTypes.find(type=>
+     MediaRecorder.isTypeSupported(type)
+    );
+
+    if(!mimeType){
+     throw new Error(
+      "Kivinjari hiki hakiwezi kuhifadhi video katika mfumo unaohitajika."
+     );
+    }
+
+    recorder=new MediaRecorder(capturedStream,{
+     mimeType:mimeType
     });
 
     const chunks=[];
 
     recorder.ondataavailable=event=>{
-     if(event.data.size>0)chunks.push(event.data);
+     if(event.data.size>0){
+      chunks.push(event.data);
+     }
+    };
+
+    recorder.onerror=()=>{
+     fail("Imeshindikana kuchakata video.");
     };
 
     recorder.onstop=()=>{
 
-     URL.revokeObjectURL(url);
-
      const trimmedVideo=new Blob(chunks,{
-      type:"video/webm"
+      type:recorder.mimeType
      });
+
+     cleanup();
+
+     if(trimmedVideo.size===0){
+      reject(new Error("Video iliyokatwa haina data."));
+      return;
+     }
 
      resolve(new File(
       [trimmedVideo],
       "advertisement.webm",
-      {type:"video/webm"}
+      {type:recorder.mimeType}
      ));
 
     };
 
-    recorder.onerror=()=>{
-     URL.revokeObjectURL(url);
-     reject(new Error("Imeshindikana kukata video."));
-    };
-
-    recorder.start();
-
-    const drawFrame=()=>{
-
-     if(video.currentTime>=15){
-      video.pause();
+    video.onended=()=>{
+     if(recorder.state==="recording"){
       recorder.stop();
-      return;
      }
-
-     canvas.getContext("2d").drawImage(
-      video,0,0,canvas.width,canvas.height
-     );
-
-     requestAnimationFrame(drawFrame);
     };
 
     video.currentTime=0;
 
+    recorder.start();
+
     await video.play();
 
-    drawFrame();
+    timer=setTimeout(()=>{
+
+     if(recorder.state==="recording"){
+      video.pause();
+      recorder.stop();
+     }
+
+    },duration*1000);
 
    }catch(error){
 
-    URL.revokeObjectURL(url);
-    reject(error);
+    fail(error.message);
 
    }
 
   };
 
   video.onerror=()=>{
-   URL.revokeObjectURL(url);
-   reject(new Error("Imeshindikana kuchakata video."));
+   fail("Imeshindikana kusoma video.");
   };
 
   video.src=url;
