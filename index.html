@@ -1771,16 +1771,6 @@ if(ad.description){
     video.style.borderRadius="9px";
     video.style.background="#000";
 
-    const soundButton=document.createElement("button");
-    soundButton.type="button";
-    soundButton.className="lightbtn";
-    soundButton.textContent="WASHA SAUTI";
-
-    soundButton.addEventListener("click",()=>{
-     video.muted=!video.muted;
-     soundButton.textContent=video.muted?"ZIMA SAUTI":"WASHA SAUTI";
-    });
-
     mediaArea.appendChild(video);
     mediaArea.appendChild(soundButton);
 
