@@ -1787,6 +1787,12 @@ deleteButton.addEventListener("click",async()=>{
    seconds=15;
 
    const ad=activeAds[currentIndex];
+   if(activeAdvertisementVideo){
+ activeAdvertisementVideo.pause();
+}
+
+activeAdvertisementVideo=null;
+advertisementVideoWasPlaying=false;
    db.rpc("record_advertisement_impression",{
  p_advertisement_id:ad.id
 }).then(({error})=>{
