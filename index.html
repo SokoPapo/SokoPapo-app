@@ -2762,6 +2762,7 @@ $("advertisementForm").addEventListener("submit",async event=>{
  if(!requireLogin())return;
 
  const file=$("advertisementFile").files[0];
+ const description=$("advertisementDescription").value.trim();
  const button=$("submitAdvertisementBtn");
  const output=$("advertisementMessage");
 
