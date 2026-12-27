@@ -1852,6 +1852,7 @@ if(ad.description){
    if(ad.media_type==="video"){
 
     const video=document.createElement("video");
+    activeAdvertisementVideo=video;
     video.src=publicData.publicUrl;
     video.autoplay=true;
     video.muted=false;
