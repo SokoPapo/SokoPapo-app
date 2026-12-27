@@ -3051,7 +3051,7 @@ if(!isImage){
   const {error:uploadError}=await db
    .storage
    .from("sokopapo-advertisements")
-   .upload(path,file,{upsert:false});
+   .upload(path,uploadFile,{upsert:false});
 
   if(uploadError)throw uploadError;
 
