@@ -3014,15 +3014,26 @@ $("advertisementForm").addEventListener("submit",async event=>{
    );
   }
 
-  let duration=null;
+ let duration=null;
+let uploadFile=file;
 
-  if(!isImage){
-   duration=await getVideoDuration(file);
+if(!isImage){
 
-if(!Number.isFinite(duration)||duration<=0){
- throw new Error("Imeshindikana kusoma muda wa video.");
+ duration=await getVideoDuration(file);
+
+ if(!Number.isFinite(duration)||duration<=0){
+  throw new Error("Imeshindikana kusoma muda wa video.");
+ }
+
+ uploadFile=await trimVideoTo15Seconds(file);
+
+ duration=Math.min(duration,15);
+
+ if(uploadFile.size>20*1024*1024){
+  throw new Error("Video baada ya kuchakatwa imezidi MB 20.");
+ }
+
 }
-  }
 
   const extensions={
    "image/jpeg":"jpg",
