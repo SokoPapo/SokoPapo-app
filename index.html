@@ -3061,10 +3061,10 @@ if(!isImage){
     created_by:currentUser.id,
     description:description,
     media_type:isImage?"image":"video",
-    mime_type:file.type,
-    media_path:path,
-    file_size_bytes:file.size,
-    duration_seconds:duration,
+   mime_type:uploadFile.type,
+media_path:path,
+file_size_bytes:uploadFile.size,
+duration_seconds:duration,
     display_seconds:15,
     status:"active"
    });
