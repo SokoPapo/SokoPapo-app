@@ -1078,10 +1078,14 @@ async function checkAdmin(){
 }
 
 function showPage(page){
- if(page==="admin" && !isAdminUser){
+ if(page==="advertise" && !currentUser){
+  alert("Tafadhali ingia kwanza ili uweze kuweka tangazo.");
+  page="account";
+}
+if(page==="admin" && !isAdminUser){
   alert("Huruhusiwi kufungua sehemu ya Admin.");
   page="market";
- }
+}
  document.querySelectorAll("main section").forEach(section=>section.classList.add("hidden"));
  $(page+"Page").classList.remove("hidden");
  document.querySelectorAll("nav button").forEach(button=>{
