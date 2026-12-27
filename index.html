@@ -3110,7 +3110,8 @@ if(!isImage){
    .upload(path,uploadFile,{upsert:false});
 
   if(uploadError)throw uploadError;
-
+console.log("MIME TYPE:", uploadFile.type);
+console.log("MEDIA TYPE:", isImage ? "image" : "video");
   const {error:insertError}=await db
    .from("advertisements")
    .insert({
