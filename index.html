@@ -2800,6 +2800,100 @@ function getVideoDuration(file){
  });
 }
 
+async function trimVideoTo15Seconds(file){
+
+ return new Promise((resolve,reject)=>{
+
+  const video=document.createElement("video");
+  const url=URL.createObjectURL(file);
+
+  video.preload="auto";
+  video.muted=true;
+
+  video.onloadedmetadata=async()=>{
+
+   try{
+
+    const canvas=document.createElement("canvas");
+    canvas.width=video.videoWidth;
+    canvas.height=video.videoHeight;
+
+    const stream=canvas.captureStream(30);
+
+    const recorder=new MediaRecorder(stream,{
+     mimeType:"video/webm"
+    });
+
+    const chunks=[];
+
+    recorder.ondataavailable=event=>{
+     if(event.data.size>0)chunks.push(event.data);
+    };
+
+    recorder.onstop=()=>{
+
+     URL.revokeObjectURL(url);
+
+     const trimmedVideo=new Blob(chunks,{
+      type:"video/webm"
+     });
+
+     resolve(new File(
+      [trimmedVideo],
+      "advertisement.webm",
+      {type:"video/webm"}
+     ));
+
+    };
+
+    recorder.onerror=()=>{
+     URL.revokeObjectURL(url);
+     reject(new Error("Imeshindikana kukata video."));
+    };
+
+    recorder.start();
+
+    const drawFrame=()=>{
+
+     if(video.currentTime>=15){
+      video.pause();
+      recorder.stop();
+      return;
+     }
+
+     canvas.getContext("2d").drawImage(
+      video,0,0,canvas.width,canvas.height
+     );
+
+     requestAnimationFrame(drawFrame);
+    };
+
+    video.currentTime=0;
+
+    await video.play();
+
+    drawFrame();
+
+   }catch(error){
+
+    URL.revokeObjectURL(url);
+    reject(error);
+
+   }
+
+  };
+
+  video.onerror=()=>{
+   URL.revokeObjectURL(url);
+   reject(new Error("Imeshindikana kuchakata video."));
+  };
+
+  video.src=url;
+
+ });
+
+}
+ 
 $("advertisementForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
