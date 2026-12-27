@@ -2830,6 +2830,7 @@ $("advertisementForm").addEventListener("submit",async event=>{
    .from("advertisements")
    .insert({
     created_by:currentUser.id,
+    description:description,
     media_type:isImage?"image":"video",
     mime_type:file.type,
     media_path:path,
