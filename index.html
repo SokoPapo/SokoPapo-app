@@ -1680,6 +1680,18 @@ async function loadRequests(){
   const mediaArea=card.querySelector(".adMedia");
   const descriptionArea=card.querySelector(".adDescription");
   const adminActions=card.querySelector(".adAdminActions");
+  if(isAdminUser){
+
+ const deleteButton=document.createElement("button");
+ deleteButton.type="button";
+ deleteButton.textContent="FUTA TANGAZO";
+ deleteButton.className="danger";
+ deleteButton.style.background="#dc2626";
+ deleteButton.style.color="#ffffff";
+
+ adminActions.appendChild(deleteButton);
+
+}
   const countdown=card.querySelector(".adCountdown");
   const dotsArea=card.querySelector(".adDots");
   const nextButton=card.querySelector(".adNext");
