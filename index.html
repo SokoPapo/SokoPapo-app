@@ -1677,6 +1677,18 @@ async function loadRequests(){
    seconds=15;
 
    const ad=activeAds[currentIndex];
+   db.rpc("record_advertisement_impression",{
+ p_advertisement_id:ad.id
+}).then(({error})=>{
+
+ if(error){
+  console.error(
+   "Imeshindikana kurekodi tangazo:",
+   error.message
+  );
+ }
+
+});
 descriptionArea.innerHTML="";
 
 if(ad.description){
