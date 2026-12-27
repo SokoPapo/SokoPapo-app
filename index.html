@@ -3044,9 +3044,9 @@ if(!isImage){
   };
 
   const path=
-   currentUser.id+"/"+
-   crypto.randomUUID()+"."+
-   extensions[file.type];
+ currentUser.id+"/"+
+ crypto.randomUUID()+"."+
+ extensions[uploadFile.type];
 
   const {error:uploadError}=await db
    .storage
