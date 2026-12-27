@@ -1719,7 +1719,9 @@ document.addEventListener("visibilitychange",()=>{
 
  adminActions.appendChild(deleteButton);
 deleteButton.addEventListener("click",async()=>{
+const ad=activeAds[currentIndex];
 
+if(!ad)return;
  if(!confirm("Una uhakika unataka kufuta tangazo hili?")){
   return;
  }
