@@ -2718,6 +2718,129 @@ function subscribeToNotifications(){
   )
   .subscribe();
 }
+
+/* KUPAKIA TANGAZO SUPABASE */
+
+function getVideoDuration(file){
+ return new Promise((resolve,reject)=>{
+  const video=document.createElement("video");
+  const url=URL.createObjectURL(file);
+
+  video.preload="metadata";
+
+  video.onloadedmetadata=()=>{
+   const duration=video.duration;
+   URL.revokeObjectURL(url);
+   resolve(duration);
+  };
+
+  video.onerror=()=>{
+   URL.revokeObjectURL(url);
+   reject(new Error("Imeshindikana kusoma muda wa video."));
+  };
+
+  video.src=url;
+ });
+}
+
+$("advertisementForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!requireLogin())return;
+
+ const file=$("advertisementFile").files[0];
+ const button=$("submitAdvertisementBtn");
+ const output=$("advertisementMessage");
+
+ if(!file)return;
+
+ button.disabled=true;
+ output.textContent="Inapakia tangazo...";
+
+ try{
+
+  const allowedTypes=[
+   "image/jpeg",
+   "image/png",
+   "image/webp",
+   "video/mp4",
+   "video/webm"
+  ];
+
+  if(!allowedTypes.includes(file.type)){
+   throw new Error("Aina ya faili hairuhusiwi.");
+  }
+
+  const isImage=file.type.startsWith("image/");
+  const maxSize=isImage?5*1024*1024:20*1024*1024;
+
+  if(file.size>maxSize){
+   throw new Error(
+    isImage
+     ?"Picha haipaswi kuzidi MB 5."
+     :"Video haipaswi kuzidi MB 20."
+   );
+  }
+
+  let duration=null;
+
+  if(!isImage){
+   duration=await getVideoDuration(file);
+
+   if(!Number.isFinite(duration)||duration<=0||duration>15){
+    throw new Error("Video lazima iwe na muda usiozidi sekunde 15.");
+   }
+  }
+
+  const extensions={
+   "image/jpeg":"jpg",
+   "image/png":"png",
+   "image/webp":"webp",
+   "video/mp4":"mp4",
+   "video/webm":"webm"
+  };
+
+  const path=
+   currentUser.id+"/"+
+   crypto.randomUUID()+"."+
+   extensions[file.type];
+
+  const {error:uploadError}=await db
+   .storage
+   .from("sokopapo-advertisements")
+   .upload(path,file,{upsert:false});
+
+  if(uploadError)throw uploadError;
+
+  const {error:insertError}=await db
+   .from("advertisements")
+   .insert({
+    created_by:currentUser.id,
+    media_type:isImage?"image":"video",
+    mime_type:file.type,
+    media_path:path,
+    file_size_bytes:file.size,
+    duration_seconds:duration,
+    display_seconds:15,
+    status:"active"
+   });
+
+  if(insertError)throw insertError;
+
+  $("advertisementForm").reset();
+
+  output.textContent="Hongera! Tangazo lako limepakiwa kikamilifu.";
+
+ }catch(error){
+
+  output.textContent="Imeshindikana kupakia tangazo: "+error.message;
+
+ }finally{
+
+  button.disabled=false;
+
+ }
+});
  
 initializeApp();
 </script>
