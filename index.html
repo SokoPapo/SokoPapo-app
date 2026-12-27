@@ -1690,7 +1690,55 @@ async function loadRequests(){
  deleteButton.style.color="#ffffff";
 
  adminActions.appendChild(deleteButton);
+deleteButton.addEventListener("click",async()=>{
 
+ if(!confirm("Una uhakika unataka kufuta tangazo hili?")){
+  return;
+ }
+
+ deleteButton.disabled=true;
+ deleteButton.textContent="INAFAUTA...";
+
+ try{
+
+  const {error:storageError}=await db
+   .storage
+   .from("sokopapo-advertisements")
+   .remove([ad.media_path]);
+
+  if(storageError)throw storageError;
+
+  const {error:databaseError}=await db
+   .from("advertisements")
+   .delete()
+   .eq("id",ad.id);
+
+  if(databaseError)throw databaseError;
+
+  const deletedIndex=activeAds.findIndex(item=>item.id===ad.id);
+
+  if(deletedIndex!==-1){
+   activeAds.splice(deletedIndex,1);
+  }
+
+  if(activeAds.length===0){
+   if(timer)clearInterval(timer);
+   card.remove();
+  }else{
+   showAd(Math.min(deletedIndex,activeAds.length-1));
+  }
+
+  alert("Tangazo limefutwa kikamilifu.");
+
+ }catch(error){
+
+  alert("Imeshindikana kufuta tangazo: "+error.message);
+  deleteButton.disabled=false;
+  deleteButton.textContent="FUTA TANGAZO";
+
+ }
+
+});
 }
   const countdown=card.querySelector(".adCountdown");
   const dotsArea=card.querySelector(".adDots");
