@@ -2055,10 +2055,10 @@ if(ad.description){
 
   container.appendChild(card);
 
-  // Tangazo baada ya kila mahitaji matatu
-  if((requestIndex+1)%3===0&&activeAds.length){
-   container.appendChild(createAdCard());
-  }
+ // Tangazo liwe nafasi ya pili, baada ya oda ya kwanza
+if(requestIndex===0&&activeAds.length){
+ container.appendChild(createAdCard());
+}
  }
 }
 
