@@ -1936,16 +1936,21 @@ if(ad.description){
 
    countdown.textContent=seconds+"s";
 
-   timer=setInterval(()=>{
+  timer=setInterval(()=>{
 
-    seconds--;
-    countdown.textContent=seconds+"s";
+ if(!$("marketPage") || $("marketPage").classList.contains("hidden")){
+  clearInterval(timer);
+  return;
+ }
 
-    if(seconds<=0){
-     showAd(currentIndex+1);
-    }
+ seconds--;
+ countdown.textContent=seconds+"s";
 
-   },1000);
+ if(seconds<=0){
+  showAd(currentIndex+1);
+ }
+
+},1000);
 
    window.sokoPapoAdTimers.push(timer);
   }
