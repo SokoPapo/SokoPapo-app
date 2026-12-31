@@ -1115,6 +1115,18 @@ function showPage(page){
   advertisementVideoWasPlaying=!activeAdvertisementVideo.paused;
   activeAdvertisementVideo.pause();
  }
+
+ // Rudisha video na sauti mtumiaji akirudi Soko
+ else if(
+  page==="market" &&
+  advertisementVideoWasPlaying &&
+  activeAdvertisementVideo &&
+  !document.hidden
+ ){
+  activeAdvertisementVideo.play().catch(()=>{});
+  advertisementVideoWasPlaying=false;
+ }
+ 
  if(page==="advertise" && !currentUser){
   alert("Tafadhali ingia kwanza ili uweze kuweka tangazo.");
   page="account";
