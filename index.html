@@ -1110,6 +1110,11 @@ async function checkAdmin(){
 }
 
 function showPage(page){
+  // Simamisha sauti ya tangazo nje ya menyu ya Soko
+ if(page!=="market" && activeAdvertisementVideo){
+  advertisementVideoWasPlaying=!activeAdvertisementVideo.paused;
+  activeAdvertisementVideo.pause();
+ }
  if(page==="advertise" && !currentUser){
   alert("Tafadhali ingia kwanza ili uweze kuweka tangazo.");
   page="account";
