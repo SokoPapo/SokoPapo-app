@@ -1670,28 +1670,21 @@ let activeAdvertisementVideo = null;
 let advertisementVideoWasPlaying = false;
 
 document.addEventListener("visibilitychange",()=>{
-
  if(document.hidden){
-
-  advertisementVideoWasPlaying =
-   activeAdvertisementVideo &&
-   !activeAdvertisementVideo.paused;
-
   if(activeAdvertisementVideo){
+   if(!activeAdvertisementVideo.paused){
+    advertisementVideoWasPlaying=true;
+   }
    activeAdvertisementVideo.pause();
   }
-
  }else if(
   advertisementVideoWasPlaying &&
-  activeAdvertisementVideo
+  activeAdvertisementVideo &&
+  !$("marketPage").classList.contains("hidden")
  ){
-
   activeAdvertisementVideo.play().catch(()=>{});
-
   advertisementVideoWasPlaying=false;
-
  }
-
 });
  
  // Kazi ya kutengeneza tangazo
