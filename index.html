@@ -1666,9 +1666,6 @@ async function loadRequests(){
  const activeAds=ads||[];
  let adRotationIndex=0;
 
-let activeAdvertisementVideo = null;
-let advertisementVideoWasPlaying = false;
-
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden){
   if(activeAdvertisementVideo){
