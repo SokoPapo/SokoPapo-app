@@ -1111,6 +1111,24 @@ async function checkAdmin(){
 
 let activeAdvertisementVideo = null;
 let advertisementVideoWasPlaying = false;
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  if(activeAdvertisementVideo){
+   if(!activeAdvertisementVideo.paused){
+    advertisementVideoWasPlaying=true;
+   }
+   activeAdvertisementVideo.pause();
+  }
+ }else if(
+  advertisementVideoWasPlaying &&
+  activeAdvertisementVideo &&
+  !$("marketPage").classList.contains("hidden")
+ ){
+  activeAdvertisementVideo.play().catch(()=>{});
+  advertisementVideoWasPlaying=false;
+ }
+});
  
 function showPage(page){
   // Simamisha sauti ya tangazo nje ya menyu ya Soko
@@ -1668,24 +1686,6 @@ async function loadRequests(){
 
  const activeAds=ads||[];
  let adRotationIndex=0;
-
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden){
-  if(activeAdvertisementVideo){
-   if(!activeAdvertisementVideo.paused){
-    advertisementVideoWasPlaying=true;
-   }
-   activeAdvertisementVideo.pause();
-  }
- }else if(
-  advertisementVideoWasPlaying &&
-  activeAdvertisementVideo &&
-  !$("marketPage").classList.contains("hidden")
- ){
-  activeAdvertisementVideo.play().catch(()=>{});
-  advertisementVideoWasPlaying=false;
- }
-});
  
  // Kazi ya kutengeneza tangazo
  function createAdCard(){
