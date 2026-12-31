@@ -1129,6 +1129,25 @@ document.addEventListener("visibilitychange",()=>{
   advertisementVideoWasPlaying=false;
  }
 });
+
+window.addEventListener("blur",()=>{
+ if(activeAdvertisementVideo){
+  advertisementVideoWasPlaying=!activeAdvertisementVideo.paused;
+  activeAdvertisementVideo.pause();
+ }
+});
+
+window.addEventListener("focus",()=>{
+ if(
+  advertisementVideoWasPlaying &&
+  activeAdvertisementVideo &&
+  !$("marketPage").classList.contains("hidden") &&
+  !document.hidden
+ ){
+  activeAdvertisementVideo.play().catch(()=>{});
+  advertisementVideoWasPlaying=false;
+ }
+});
  
 function showPage(page){
   // Simamisha sauti ya tangazo nje ya menyu ya Soko
