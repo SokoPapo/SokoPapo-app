@@ -1200,7 +1200,7 @@ if(page==="admin" && !isAdminUser){
  document.querySelectorAll("nav button").forEach(button=>{
   button.classList.toggle("active",button.dataset.page===page);
  });
- if(page==="market")loadRequests();
+if(page==="market")return loadRequests();
  if(page==="orders")loadOrders();
  if(page==="account")updateAccountView();
  if(page==="admin")loadAdminDashboard();
