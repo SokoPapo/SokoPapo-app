@@ -1956,10 +1956,14 @@ if(ad.description){
 
    countdown.textContent=seconds+"s";
 
-  timer=setInterval(()=>{
+ timer=setInterval(()=>{
 
- if(!$("marketPage") || $("marketPage").classList.contains("hidden")){
-  clearInterval(timer);
+ if(
+  !$("marketPage") ||
+  $("marketPage").classList.contains("hidden") ||
+  document.hidden ||
+  !document.hasFocus()
+ ){
   return;
  }
 
