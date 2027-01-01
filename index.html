@@ -2923,6 +2923,36 @@ async function loadNotifications(){
     }
    }
 
+   if(
+    notification.type==="new_request" &&
+    notification.reference_type==="product_request" &&
+    notification.reference_id
+   ){
+    await showPage("market");
+
+    const requestCard=document.getElementById(
+     "request-"+notification.reference_id
+    );
+
+    if(requestCard){
+     requestCard.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+     });
+
+     requestCard.style.outline="3px solid #FF6B00";
+     requestCard.style.outlineOffset="4px";
+
+     setTimeout(()=>{
+      requestCard.style.outline="";
+      requestCard.style.outlineOffset="";
+     },3000);
+
+    }else{
+     alert("Hitaji hili halipatikani tena sokoni.");
+    }
+   }
+
    await loadNotifications();
 
   });
