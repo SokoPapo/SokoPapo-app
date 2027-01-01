@@ -2051,8 +2051,9 @@ if(ad.description){
   const ownRequest=currentUser&&request.buyer_id===currentUser.id;
   const requestImage=request.image_path?imageURL(request.image_path):"";
 
-  const card=document.createElement("div");
-  card.className="card";
+ const card=document.createElement("div");
+card.className="card";
+card.id="request-"+request.id;
 
   card.innerHTML=`
    <h3>${escapeHTML(request.title)}</h3>
