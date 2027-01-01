@@ -1132,7 +1132,27 @@ document.addEventListener("visibilitychange",()=>{
 
 window.addEventListener("blur",()=>{
  if(activeAdvertisementVideo){
-  advertisementVideoWasPlaying=!activeAdvertisementVideo.paused;
+  if(!activeAdvertisementVideo.paused){
+   advertisementVideoWasPlaying=true;
+  }
+  activeAdvertisementVideo.pause();
+ }
+});
+
+window.addEventListener("pagehide",()=>{
+ if(activeAdvertisementVideo){
+  if(!activeAdvertisementVideo.paused){
+   advertisementVideoWasPlaying=true;
+  }
+  activeAdvertisementVideo.pause();
+ }
+});
+
+document.addEventListener("freeze",()=>{
+ if(activeAdvertisementVideo){
+  if(!activeAdvertisementVideo.paused){
+   advertisementVideoWasPlaying=true;
+  }
   activeAdvertisementVideo.pause();
  }
 });
