@@ -3246,25 +3246,29 @@ $("advertisementForm").addEventListener("submit",async event=>{
   }
 
  let duration=null;
-let uploadFile=file;
+ let uploadFile=file;
 
-if(!isImage){
+ if(!isImage){
 
- duration=await getVideoDuration(file);
+  duration=await getVideoDuration(file);
 
- if(!Number.isFinite(duration)||duration<=0){
-  throw new Error("Imeshindikana kusoma muda wa video.");
+  if(!Number.isFinite(duration)||duration<5){
+   throw new Error(
+    "Video lazima iwe na angalau sekunde 5."
+   );
+  }
+
+  uploadFile=await trimVideoTo30Seconds(file);
+
+  duration=Math.min(duration,30);
+
+  if(uploadFile.size>20*1024*1024){
+   throw new Error(
+    "Video baada ya kukatwa haipaswi kuzidi MB 20."
+   );
+  }
+
  }
-
- uploadFile=await trimVideoTo15Seconds(file);
-
- duration=Math.min(duration,15);
-
- if(uploadFile.size>20*1024*1024){
-  throw new Error("Video baada ya kuchakatwa imezidi MB 20.");
- }
-
-}
 
   const extensions={
    "image/jpeg":"jpg",
