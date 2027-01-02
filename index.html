@@ -3034,7 +3034,8 @@ function getVideoDuration(file){
  });
 }
 
-async function trimVideoTo15Seconds(file){
+
+async function trimVideoTo30Seconds(file){
 
  return new Promise(async(resolve,reject)=>{
 
@@ -3065,10 +3066,8 @@ async function trimVideoTo15Seconds(file){
   }
 
   function fail(message){
-
    cleanup();
    reject(new Error(message));
-
   }
 
   video.preload="auto";
@@ -3090,10 +3089,10 @@ async function trimVideoTo15Seconds(file){
      );
     }
 
-    const duration=Math.min(video.duration,15);
+    const duration=Math.min(video.duration,30);
 
-    if(!Number.isFinite(duration)||duration<=0){
-     throw new Error("Muda wa video haujasomeka.");
+    if(!Number.isFinite(duration)||duration<5){
+     throw new Error("Video lazima iwe na angalau sekunde 5.");
     }
 
     audioContext=new AudioContextClass();
@@ -3191,9 +3190,7 @@ async function trimVideoTo15Seconds(file){
     },duration*1000);
 
    }catch(error){
-
     fail(error.message);
-
    }
 
   };
