@@ -3302,7 +3302,7 @@ console.log("MEDIA TYPE:", isImage ? "image" : "video");
 media_path:path,
 file_size_bytes:uploadFile.size,
 duration_seconds:duration,
-    display_seconds:15,
+   display_seconds:isImage?15:duration,
     status:"active"
    });
 
