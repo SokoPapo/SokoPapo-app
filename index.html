@@ -3270,17 +3270,19 @@ $("advertisementForm").addEventListener("submit",async event=>{
  }
 
   const extensions={
-   "image/jpeg":"jpg",
-   "image/png":"png",
-   "image/webp":"webp",
-   "video/mp4":"mp4",
-   "video/webm":"webm"
-  };
+ "image/jpeg":"jpg",
+ "image/png":"png",
+ "image/webp":"webp"
+};
 
-  const path=
+const extension=isImage
+ ?extensions[uploadFile.type]
+ :"webm";
+
+const path=
  currentUser.id+"/"+
  crypto.randomUUID()+"."+
- extensions[uploadFile.type];
+ extension;
 
   const {error:uploadError}=await db
    .storage
